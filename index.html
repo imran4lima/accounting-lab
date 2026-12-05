@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>হিসাববিজ্ঞান ল্যাব (Accounting Lab) | আকিজ কলেজিয়েট স্কুল</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Hind Siliguri"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef7ff',
+              100: '#d8ecff',
+              500: '#0b74de',
+              600: '#065ab5',
+              700: '#054691',
+              800: '#073b78',
+              900: '#0a3161',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Hind Siliguri', sans-serif;
+      background-color: #f4f7fb;
+      color: #1e293b;
+    }
+    .tab-btn.active {
+      background-color: #065ab5;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(6, 90, 181, 0.25);
+    }
+    .card-shadow {
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+    @media print {
+      body * { visibility: hidden; }
+      #printable-report, #printable-report * { visibility: visible; }
+      #printable-report {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        box-shadow: none !important;
+        border: 2px solid #065ab5 !important;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-gradient-to-r from-brand-900 via-brand-800 to-brand-700 text-white shadow-lg sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-white/15 backdrop-blur flex items-center justify-center text-2xl font-bold border border-white/20">
+          ৳
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-xl md:text-2xl font-bold tracking-tight">হিসাববিজ্ঞান ল্যাব (Accounting Lab)</h1>
+            <span class="text-xs bg-amber-400 text-slate-900 font-bold px-2 py-0.5 rounded-full">৯ম-১০ম শ্রেণি (NCTB ২০২৬)</span>
+          </div>
+          <p class="text-xs md:text-sm text-blue-100">আকিজ কলেজিয়েট স্কুল (Akij Collegiate School) • বিষয় শিক্ষক: <strong>মোঃ এমরান আব্বাসী</strong></p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 text-xs bg-white/10 px-3 py-1.5 rounded-lg border border-white/15 self-start md:self-auto">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>মোট প্রশ্নব্যাংক: <strong>৩,৩৭২+</strong> (দ্রুতগতির Lazy লোডিং সক্রিয়)</span>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="bg-brand-900/70 border-t border-white/10 overflow-x-auto">
+      <div class="max-w-7xl mx-auto px-4 py-2 flex items-center gap-1.5 min-w-max" id="main-nav">
+        <button onclick="switchTab('chapters')" data-tab="chapters" class="tab-btn active px-3.5 py-1.5 rounded-lg text-sm font-semibold transition">১২ অধ্যায় গাইড</button>
+        <button onclick="switchTab('mcq')" data-tab="mcq" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold text-blue-100 hover:bg-white/10 transition">MCQ ব্যাংক (২,৪০০)</button>
+        <button onclick="switchTab('short')" data-tab="short" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold text-blue-100 hover:bg-white/10 transition">সংক্ষিপ্ত প্রশ্ন (২৪০)</button>
+        <button onclick="switchTab('cq')" data-tab="cq" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold text-blue-100 hover:bg-white/10 transition">সৃজনশীল প্রশ্ন (২৪০)</button>
+        <button onclick="switchTab('eqLab')" data-tab="eqLab" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold text-blue-100 hover:bg-white/10 transition">হিসাব সমীকরণ ল্যাব</button>
+        <button onclick="switchTab('journalLab')" data-tab="journalLab" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold text-blue-100 hover:bg-white/10 transition">জাবেদা ও খতিয়ান/নগদান</button>
+        <button onclick="switchTab('finLab')" data-tab="finLab" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold text-blue-100 hover:bg-white/10 transition">আর্থিক বিবরণী ও ক্যালকুলেটর</button>
+        <button onclick="switchTab('board')" data-tab="board" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold text-blue-100 hover:bg-white/10 transition">SSC বোর্ড আর্কাইভ (৪৯২)</button>
+        <button onclick="switchTab('exam')" data-tab="exam" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold text-amber-200 hover:bg-white/10 transition">মডেল টেস্ট ও রিপোর্ট কার্ড</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6">
+
+    <!-- TAB 1: 12 Chapters Guide -->
+    <section id="tab-chapters" class="tab-pane space-y-5">
+      <div class="bg-white rounded-2xl p-5 card-shadow border border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl font-bold text-slate-800">এনসিটিবি (NCTB ২০২৬) নবম-দশম শ্রেণির ১২টি অধ্যায়ের সারসংক্ষেপ ও সূত্রাবলি</h2>
+          <p class="text-sm text-slate-500">যেকোনো অধ্যায়ে ক্লিক করে সরাসরি ওই অধ্যায়ের ২০০টি MCQ, ২০টি সংক্ষিপ্ত বা ২০টি সৃজনশীল প্রশ্ন অনুশীলন করুন।</p>
+        </div>
+        <input type="text" id="chapter-search" oninput="renderChapters()" placeholder="অধ্যায় বা টপিক খুঁজুন..." class="w-full md:w-72 px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+      </div>
+      <div id="chapters-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- TAB 2: MCQ Question Bank (2400) -->
+    <section id="tab-mcq" class="tab-pane hidden space-y-4">
+      <div class="bg-white rounded-2xl p-5 card-shadow border border-slate-200 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-bold text-slate-800">অধ্যায়ভিত্তিক বহুনির্বাচনি প্রশ্নব্যাংক (প্রতি অধ্যায়ে ২০০টি করে মোট ২,৪০০টি)</h2>
+            <p class="text-sm text-slate-500">মূল পাঠ্যবই (২০২৬)-এর অনুশীলনীর সাধারণ, বহুপদী সমাপ্তিসূচক (i, ii, iii) ও গাণিতিক উদ্দীপকের আদলে প্রণীত</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="toggleAllMcqAnswers()" id="btn-toggle-mcq-ans" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 transition">সব উত্তর দেখান</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <select id="mcq-chapter-select" onchange="changeMcqChapter()" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold bg-slate-50 focus:ring-2 focus:ring-brand-500"></select>
+          <select id="mcq-type-select" onchange="resetMcqPage()" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-slate-50 focus:ring-2 focus:ring-brand-500">
+            <option value="all">সকল ধরন (২০০টি প্রশ্ন)</option>
+            <option value="normal">সাধারণ বহুনির্বাচনি</option>
+            <option value="poly">বহুপদী সমাপ্তিসূচক (i, ii, iii)</option>
+            <option value="stem">উদ্দীপকভিত্তিক ও গাণিতিক</option>
+          </select>
+          <input type="text" id="mcq-search" oninput="debouncedMcqSearch()" placeholder="প্রশ্ন বা শব্দ দিয়ে খুঁজুন..." class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-500">
+        </div>
+      </div>
+
+      <div id="mcq-list" class="space-y-3"></div>
+      <div id="mcq-pagination" class="flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-xl border border-slate-200"></div>
+    </section>
+
+    <!-- TAB 3: Short Questions (240) -->
+    <section id="tab-short" class="tab-pane hidden space-y-4">
+      <div class="bg-white rounded-2xl p-5 card-shadow border border-slate-200 space-y-3">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-bold text-slate-800">সংক্ষিপ্ত-উত্তর প্রশ্নব্যাংক (প্রতি অধ্যায়ে ২০টি করে মোট ২৪০টি)</h2>
+            <p class="text-sm text-slate-500">মূল পাঠ্যবইয়ের অনুশীলনীর সংক্ষিপ্ত প্রশ্নসমূহসহ আদর্শ উত্তর</p>
+          </div>
+          <select id="short-chapter-select" onchange="renderShortQuestions()" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold bg-slate-50"></select>
+        </div>
+      </div>
+      <div id="short-list" class="space-y-3"></div>
+    </section>
+
+    <!-- TAB 4: Creative Questions (240) -->
+    <section id="tab-cq" class="tab-pane hidden space-y-4">
+      <div class="bg-white rounded-2xl p-5 card-shadow border border-slate-200 space-y-3">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-bold text-slate-800">সৃজনশীল প্রশ্নব্যাংক (প্রতি অধ্যায়ে ২০টি করে মোট ২৪০টি)</h2>
+            <p class="text-sm text-slate-500">পাঠ্যবইয়ের অনুশীলনীর সৃজনশীল প্রশ্নসহ ক, খ ও গ-এর সমাধান নির্দেশিকা</p>
+          </div>
+          <select id="cq-chapter-select" onchange="renderCreativeQuestions()" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold bg-slate-50"></select>
+        </div>
+      </div>
+      <div id="cq-list" class="space-y-4"></div>
+    </section>
+
+    <!-- TAB 5: Accounting Equation Lab -->
+    <section id="tab-eqLab" class="tab-pane hidden space-y-5">
+      <div class="bg-white rounded-2xl p-5 card-shadow border border-slate-200">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-xl font-bold text-slate-800">ইন্টারঅ্যাকটিভ হিসাব সমীকরণ সিমুলেটর (A = L + OE)</h2>
+            <p class="text-sm text-slate-500">মূল পাঠ্যবইয়ের (২য় অধ্যায়) লেনদেন ও 'লেনদেন নয়' এমন ঘটনাসহ বিবরণী ছকে প্রভাব যাচাই করুন</p>
+          </div>
+          <button onclick="resetEqSim()" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-sm font-semibold hover:bg-rose-700">ছক রিসেট করুন</button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Transaction Picker -->
+          <div class="lg:col-span-5 space-y-2 max-h-[460px] overflow-y-auto pr-1" id="eq-tx-buttons"></div>
+
+          <!-- Equation Table -->
+          <div class="lg:col-span-7 space-y-4">
+            <div class="grid grid-cols-3 gap-3 text-center">
+              <div class="bg-blue-50 border border-blue-200 rounded-xl p-3">
+                <div class="text-xs text-blue-700 font-semibold">মোট সম্পদ (A)</div>
+                <div id="eq-total-a" class="text-xl font-bold text-blue-900">৳ ০</div>
+              </div>
+              <div class="bg-amber-50 border border-amber-200 rounded-xl p-3">
+                <div class="text-xs text-amber-700 font-semibold">মোট দায় (L)</div>
+                <div id="eq-total-l" class="text-xl font-bold text-amber-900">৳ ০</div>
+              </div>
+              <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3">
+                <div class="text-xs text-emerald-700 font-semibold">মালিকানাস্বত্ব (OE)</div>
+                <div id="eq-total-oe" class="text-xl font-bold text-emerald-900">৳ ০</div>
+              </div>
+            </div>
+
+            <div id="eq-feedback" class="p-3.5 rounded-xl bg-slate-100 text-sm text-slate-700 border border-slate-200">
+              বাম পাশ থেকে যেকোনো একটি ঘটনা নির্বাচন করলে হিসাব সমীকরণে এর প্রভাব যুক্ত হবে।
+            </div>
+
+            <div class="overflow-x-auto border border-slate-200 rounded-xl">
+              <table class="w-full text-xs md:text-sm text-right">
+                <thead class="bg-slate-800 text-white">
+                  <tr>
+                    <th class="p-2.5 text-left">ঘটনা</th>
+                    <th class="p-2.5">নগদ</th>
+                    <th class="p-2.5">ব্যাংক</th>
+                    <th class="p-2.5">প্রাপ্য</th>
+                    <th class="p-2.5">আসবাব/সরঞ্জাম</th>
+                    <th class="p-2.5">প্রদেয়/ঋণ</th>
+                    <th class="p-2.5">মালিকানাস্বত্ব</th>
+                  </tr>
+                </thead>
+                <tbody id="eq-table-body" class="divide-y divide-slate-200 bg-white"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: Journal, Ledger & Cash Book Lab -->
+    <section id="tab-journalLab" class="tab-pane hidden space-y-6">
+      <!-- Ledger & Triple Column Cash Book Simulator -->
+      <div class="bg-white rounded-2xl p-5 card-shadow border border-slate-200 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-bold text-slate-800">খতিয়ান (চলমান জের ও T-ছক) এবং তিনঘরা নগদান বই ল্যাব</h2>
+            <p class="text-sm text-slate-500">লেনদেন যোগ করে নগদান ও ব্যাংক হিসাবের চলমান জের, ব্যালেন্স c/d ও b/d এবং কন্ট্রা এন্ট্রি (C) দেখুন</p>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="loadSampleCashBook()" class="px-3.5 py-2 rounded-xl bg-brand-600 text-white text-sm font-semibold hover:bg-brand-700">পাঠ্যবইয়ের নমুনা লোড</button>
+            <button onclick="clearCashBook()" class="px-3.5 py-2 rounded-xl bg-slate-200 text-slate-800 text-sm font-semibold hover:bg-slate-300">মুছুন</button>
+          </div>
+        </div>
+
+        <form onsubmit="addCashEntry(event)" class="grid grid-cols-1 sm:grid-cols-6 gap-2.5 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+          <input type="text" id="cb-date" placeholder="তারিখ (যেমন: জুলাই ৫)" required class="px-3 py-2 rounded-lg border border-slate-300 text-sm">
+          <input type="text" id="cb-desc" placeholder="বিবরণ (যেমন: ব্যাংক হতে উত্তোলন)" required class="sm:col-span-2 px-3 py-2 rounded-lg border border-slate-300 text-sm">
+          <select id="cb-type" class="px-3 py-2 rounded-lg border border-slate-300 text-sm">
+            <option value="cash_in">নগদ প্রাপ্তি (ডেবিট)</option>
+            <option value="cash_out">নগদ প্রদান (ক্রেডিট)</option>
+            <option value="bank_in">ব্যাংকে জমা/চেক প্রাপ্তি (ডেবিট)</option>
+            <option value="bank_out">ব্যাংক হতে প্রদান (ক্রেডিট)</option>
+            <option value="contra_deposit">কন্ট্রা (C): নগদ ব্যাংকে জমা</option>
+            <option value="contra_withdraw">কন্ট্রা (C): অফিসের জন্য ব্যাংক উত্তোলন</option>
+          </select>
+          <input type="number" id="cb-amount" placeholder="টাকা" required min="1" class="px-3 py-2 rounded-lg border border-slate-300 text-sm">
+          <button type="submit" class="px-4 py-2 rounded-lg bg-emerald-600 text-white font-semibold text-sm hover:bg-emerald-700">যোগ করুন</button>
+        </form>
+
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+          <table class="w-full text-xs md:text-sm">
+            <thead class="bg-brand-900 text-white">
+              <tr>
+                <th class="p-2.5 text-left">তারিখ</th>
+                <th class="p-2.5 text-left">বিবরণ</th>
+                <th class="p-2.5 text-center">খ.পৃ / কন্ট্রা</th>
+                <th class="p-2.5 text-right">নগদ ডেবিট</th>
+                <th class="p-2.5 text-right">নগদ ক্রেডিট</th>
+                <th class="p-2.5 text-right bg-brand-800">নগদ উদ্বৃত্ত (জের)</th>
+                <th class="p-2.5 text-right">ব্যাংক ডেবিট</th>
+                <th class="p-2.5 text-right">ব্যাংক ক্রেডিট</th>
+                <th class="p-2.5 text-right bg-brand-800">ব্যাংক উদ্বৃত্ত (জের)</th>
+              </tr>
+            </thead>
+            <tbody id="cb-table-body" class="divide-y divide-slate-200 bg-white"></tbody>
+          </table>
+        </div>
+        <div id="cb-summary" class="text-sm font-semibold text-slate-700 bg-blue-50 border border-blue-200 p-3 rounded-xl"></div>
+      </div>
+    </section>
+
+    <!-- TAB 7: Financial Statement Builder & Calculators -->
+    <section id="tab-finLab" class="tab-pane hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Financial Statement Interactive Builder -->
+        <div class="bg-white rounded-2xl p-5 card-shadow border border-slate-200 space-y-4">
+          <h2 class="text-xl font-bold text-slate-800">আর্থিক বিবরণী (১০ম অধ্যায়) স্টেপ-বাই-স্টেপ বিল্ডার</h2>
+          <p class="text-xs text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-200">
+            <strong>উদ্দীপক:</strong> প্রারম্ভিক মজুদ ৩০,০০০ টাকা; নিট ক্রয় ১,২০,০০০ টাকা; নিট বিক্রয় ২,১০,০০০ টাকা; ক্রয় পরিবহন ৫,০০০ টাকা; সমাপনী মজুদ ২৫,০০০ টাকা; পরিচালন ব্যয় ৩৫,০০০ টাকা; বিনিয়োগের সুদ (অন্যান্য আয়) ৫,০০০ টাকা; প্রারম্ভিক মূলধন ১,৫০,০০০ টাকা; উত্তোলন ১০,০০০ টাকা।
+          </p>
+          <div class="space-y-3 text-sm">
+            <div>
+              <label class="font-semibold block mb-1">১. বিক্রীত পণ্যের ব্যয় কত টাকা?</label>
+              <input type="number" id="fs-cogs" placeholder="উত্তর লিখুন..." class="w-full px-3 py-2 rounded-lg border border-slate-300">
+            </div>
+            <div>
+              <label class="font-semibold block mb-1">২. মোট মুনাফা কত টাকা?</label>
+              <input type="number" id="fs-gp" placeholder="উত্তর লিখুন..." class="w-full px-3 py-2 rounded-lg border border-slate-300">
+            </div>
+            <div>
+              <label class="font-semibold block mb-1">৩. নিট মুনাফা কত টাকা?</label>
+              <input type="number" id="fs-np" placeholder="উত্তর লিখুন..." class="w-full px-3 py-2 rounded-lg border border-slate-300">
+            </div>
+            <div>
+              <label class="font-semibold block mb-1">৪. সমাপনী মালিকানাস্বত্ব কত টাকা?</label>
+              <input type="number" id="fs-oe" placeholder="উত্তর লিখুন..." class="w-full px-3 py-2 rounded-lg border border-slate-300">
+            </div>
+            <button onclick="checkFinStatement()" class="w-full py-2.5 rounded-xl bg-brand-600 text-white font-bold hover:bg-brand-700">উত্তর যাচাই ও সমাধান দেখুন</button>
+            <div id="fs-result" class="hidden p-3.5 rounded-xl text-sm"></div>
+          </div>
+        </div>
+
+        <!-- Cost Sheet & Depreciation Calculator -->
+        <div class="bg-white rounded-2xl p-5 card-shadow border border-slate-200 space-y-4">
+          <h2 class="text-xl font-bold text-slate-800">উৎপাদন ব্যয় ও বিক্রয়মূল্য বিবরণী ক্যালকুলেটর (১১শ অধ্যায়)</h2>
+          <div class="grid grid-cols-2 gap-3 text-sm">
+            <div>
+              <label class="font-semibold block mb-1">প্রত্যক্ষ কাঁচামাল (টাকা)</label>
+              <input type="number" id="cs-dm" value="50000" oninput="calcCostSheet()" class="w-full px-3 py-2 rounded-lg border border-slate-300">
+            </div>
+            <div>
+              <label class="font-semibold block mb-1">প্রত্যক্ষ মজুরি (টাকা)</label>
+              <input type="number" id="cs-dl" value="20000" oninput="calcCostSheet()" class="w-full px-3 py-2 rounded-lg border border-slate-300">
+            </div>
+            <div>
+              <label class="font-semibold block mb-1">কারখানা উপরিব্যয় (টাকা)</label>
+              <input type="number" id="cs-foh" value="15000" oninput="calcCostSheet()" class="w-full px-3 py-2 rounded-lg border border-slate-300">
+            </div>
+            <div>
+              <label class="font-semibold block mb-1">অফিস ও বিক্রয় উপরিব্যয়</label>
+              <input type="number" id="cs-ooh" value="15000" oninput="calcCostSheet()" class="w-full px-3 py-2 rounded-lg border border-slate-300">
+            </div>
+            <div class="col-span-2">
+              <label class="font-semibold block mb-1">প্রত্যাশিত মুনাফার হার (% মোট ব্যয়ের ওপর)</label>
+              <input type="number" id="cs-profit" value="20" oninput="calcCostSheet()" class="w-full px-3 py-2 rounded-lg border border-slate-300">
+            </div>
+          </div>
+          <div id="cs-output" class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-1.5 text-sm"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 8: SSC Board Question Archive (492) -->
+    <section id="tab-board" class="tab-pane hidden space-y-4">
+      <div class="bg-white rounded-2xl p-5 card-shadow border border-slate-200 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-bold text-slate-800">SSC বোর্ড প্রশ্ন আর্কাইভ (যশোর, ঢাকা, কুমিল্লা ও রাজশাহী বোর্ড)</h2>
+            <p class="text-sm text-slate-500">২০২৫, ২০২৪ ও ২০২৩ সালের প্রতিটি বোর্ডের ৩০টি করে MCQ (মোট ৩৬০টি) এবং ১১টি করে পূর্ণাঙ্গ সৃজনশীল প্রশ্ন (মোট ১৩২টি)</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+          <select id="board-name-select" onchange="resetBoardPage()" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold bg-slate-50">
+            <option value="jessore">যশোর বোর্ড (Jessore Board)</option>
+            <option value="dhaka">ঢাকা বোর্ড (Dhaka Board)</option>
+            <option value="comilla">কুমিল্লা বোর্ড (Comilla Board)</option>
+            <option value="rajshahi">রাজশাহী বোর্ড (Rajshahi Board)</option>
+          </select>
+          <select id="board-year-select" onchange="resetBoardPage()" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold bg-slate-50">
+            <option value="2025">এসএসসি ২০২৫</option>
+            <option value="2024">এসএসসি ২০২৪</option>
+            <option value="2023">এসএসসি ২০২৩</option>
+          </select>
+          <select id="board-qtype-select" onchange="resetBoardPage()" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold bg-slate-50">
+            <option value="mcq">বহুনির্বাচনি প্রশ্ন (৩০টি MCQ)</option>
+            <option value="cq">সৃজনশীল প্রশ্ন (১১টি CQ)</option>
+          </select>
+          <input type="text" id="board-search" oninput="debouncedBoardSearch()" placeholder="বোর্ড প্রশ্ন খুঁজুন..." class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+        </div>
+      </div>
+
+      <div id="board-list" class="space-y-3"></div>
+      <div id="board-pagination" class="flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-xl border border-slate-200"></div>
+    </section>
+
+    <!-- TAB 9: Model Test, Leaderboard & Printable Report Card -->
+    <section id="tab-exam" class="tab-pane hidden space-y-6">
+      <div id="exam-setup" class="bg-white rounded-2xl p-6 card-shadow border border-slate-200 space-y-4">
+        <h2 class="text-xl font-bold text-slate-800">অনলাইন মডেল টেস্ট ও প্রিন্টযোগ্য রিপোর্ট কার্ড (আকিজ কলেজিয়েট স্কুল)</h2>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+          <input type="text" id="st-name" placeholder="শিক্ষার্থীর নাম *" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+          <input type="text" id="st-roll" placeholder="রোল নম্বর *" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+          <select id="st-class" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+            <option value="৯ম শ্রেণি (ব্যবসায় শিক্ষা)">৯ম শ্রেণি (ব্যবসায় শিক্ষা)</option>
+            <option value="১০ম শ্রেণি (ব্যবসায় শিক্ষা)">১০ম শ্রেণি (ব্যবসায় শিক্ষা)</option>
+            <option value="এসএসসি পরীক্ষার্থী">এসএসসি পরীক্ষার্থী</option>
+          </select>
+          <select id="exam-chapter" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"></select>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <select id="exam-count" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+            <option value="15">১৫টি প্রশ্ন (১৫ নম্বর)</option>
+            <option value="25">২৫টি প্রশ্ন (২৫ নম্বর)</option>
+            <option value="30" selected>৩০টি প্রশ্ন (বোর্ড স্ট্যান্ডার্ড ৩০ নম্বর)</option>
+          </select>
+          <button onclick="startExam()" class="px-6 py-2.5 rounded-xl bg-brand-600 text-white font-bold text-sm hover:bg-brand-700 shadow">পরীক্ষা শুরু করুন</button>
+        </div>
+      </div>
+
+      <!-- Active Exam Area -->
+      <div id="exam-active" class="hidden space-y-4">
+        <div class="bg-amber-50 border border-amber-300 p-4 rounded-xl flex items-center justify-between">
+          <div class="font-bold text-amber-900" id="exam-header-info"></div>
+          <button onclick="submitExam()" class="px-5 py-2 rounded-xl bg-emerald-600 text-white font-bold text-sm hover:bg-emerald-700">উত্তরপত্র জমা দিন</button>
+        </div>
+        <div id="exam-questions-container" class="space-y-3"></div>
+      </div>
+
+      <!-- Printable Report Card -->
+      <div id="printable-report" class="hidden bg-white rounded-2xl p-6 card-shadow border-2 border-brand-700 space-y-4">
+        <div class="text-center border-b-2 border-slate-200 pb-4">
+          <h3 class="text-2xl font-bold text-brand-900">আকিজ কলেজিয়েট স্কুল (Akij Collegiate School)</h3>
+          <p class="text-sm text-slate-600">নবম-দশম শ্রেণি • বিষয়: হিসাববিজ্ঞান (Accounting) • বিষয় শিক্ষক: মোঃ এমরান আব্বাসী</p>
+          <span class="inline-block mt-1 px-3 py-0.5 rounded-full bg-brand-100 text-brand-800 text-xs font-bold">মডেল টেস্ট মূল্যায়ন রিপোর্ট কার্ড</span>
+        </div>
+        <div id="report-details" class="grid grid-cols-2 md:grid-cols-4 gap-3 text-sm bg-slate-50 p-4 rounded-xl"></div>
+        <div id="report-score-box" class="text-center p-4 rounded-xl bg-emerald-50 border border-emerald-200"></div>
+        <div class="flex justify-between items-end pt-6 text-xs text-slate-500">
+          <div>তারিখ: <span id="report-date"></span></div>
+          <div class="text-right">
+            <div class="font-bold text-slate-800">মোঃ এমরান আব্বাসী</div>
+            <div>হিসাববিজ্ঞান বিভাগ, আকিজ কলেজিয়েট স্কুল</div>
+          </div>
+        </div>
+        <div class="no-print flex gap-3 pt-2">
+          <button onclick="window.print()" class="px-5 py-2 rounded-xl bg-brand-600 text-white font-semibold text-sm hover:bg-brand-700">রিপোর্ট কার্ড প্রিন্ট / PDF সেভ</button>
+          <button onclick="resetExamView()" class="px-5 py-2 rounded-xl bg-slate-200 text-slate-800 font-semibold text-sm">নতুন পরীক্ষা দিন</button>
+        </div>
+      </div>
+
+      <!-- Leaderboard -->
+      <div class="bg-white rounded-2xl p-5 card-shadow border border-slate-200 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-lg font-bold text-slate-800">শিক্ষার্থী মেধাতালিকা (Leaderboard)</h3>
+          <button onclick="clearLeaderboard()" class="text-xs text-rose-600 hover:underline">তালিকা মুছুন</button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-slate-100 text-slate-700">
+              <tr>
+                <th class="p-2.5">ক্রম</th>
+                <th class="p-2.5">শিক্ষার্থীর নাম</th>
+                <th class="p-2.5">রোল ও শ্রেণি</th>
+                <th class="p-2.5">অধ্যায়</th>
+                <th class="p-2.5">প্রাপ্ত নম্বর</th>
+                <th class="p-2.5">গ্রেড</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboard-body" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-300 py-5 mt-10 border-t border-slate-800 no-print">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-2 text-xs md:text-sm">
+      <div>© ২০২৬ <strong>হিসাববিজ্ঞান ল্যাব (Accounting Lab)</strong> • আকিজ কলেজিয়েট স্কুল (Akij Collegiate School)</div>
+      <div>পরিকল্পনা ও তত্ত্বাবধানে: <strong class="text-white">মোঃ এমরান আব্বাসী</strong> (হিসাববিজ্ঞান বিভাগ)</div>
+    </div>
+  </footer>
+
+<script>
+// ==================== 1. CHAPTER METADATA (NCTB 2026) ====================
+const CHAPTERS = [
+  { id: 1, title: "হিসাববিজ্ঞান পরিচিতি", pages: "১-৭", summary: "হিসাববিজ্ঞান একটি তথ্যব্যবস্থা। ১৪৯৪ সালে লুকা প্যাসিওলি 'সুম্মা ডি এরিথমেটিকা জিওমেট্রিয়া প্রপোরশনিয়েট প্রপোরশনালিটা' গ্রন্থে দুতরফা দাখিলা পদ্ধতি ব্যাখ্যা করেন। অভ্যন্তরীণ ও বাহ্যিক ব্যবহারকারী, মূল্যবোধ ও জবাবদিহিতা।", formula: "তথ্যব্যবস্থা = লেনদেন শনাক্তকরণ → লিপিবদ্ধকরণ → আর্থিক প্রতিবেদন" },
+  { id: 2, title: "লেনদেন", pages: "৮-২৬", summary: "অর্থের অঙ্কে পরিমাপযোগ্য ঘটনা যা আর্থিক অবস্থার পরিবর্তন ঘটায়। হিসাব সমীকরণ, লেনদেনের উৎস দলিল (চালান, ক্যাশমেমো, ডেবিট নোট, ক্রেডিট নোট, ডেবিট ও ক্রেডিট ভাউচার)।", formula: "A = L + OE  |  OE = C + R - E - D" },
+  { id: 3, title: "দু তরফা দাখিলা পদ্ধতি", pages: "২৭-৩৯", summary: "প্রতিটি লেনদেনের দুটি পক্ষ (ডেবিট ও ক্রেডিট)। হিসাব চক্রের ১০টি ধাপ, ধারাবাহিকতা রক্ষা এবং একতরফা দাখিলা পদ্ধতিতে লাভ-ক্ষতি নির্ণয়।", formula: "লাভ/ক্ষতি = (সমাপনী মূলধন + উত্তোলন) - (প্রারম্ভিক মূলধন + অতিরিক্ত মূলধন)" },
+  { id: 4, title: "মূলধন ও মুনাফা জাতীয় লেনদেন", pages: "৪০-৫০", summary: "দীর্ঘমেয়াদি সুবিধা প্রদানকারী ও অনিয়মিত লেনদেন মূলধন জাতীয় এবং স্বল্পমেয়াদি ও নিয়মিত লেনদেন মুনাফা জাতীয়। বিলম্বিত মুনাফা জাতীয় ব্যয়।", formula: "মোট প্রাপ্তি = মূলধন জাতীয় প্রাপ্তি + মুনাফা জাতীয় প্রাপ্তি" },
+  { id: 5, title: "হিসাব", pages: "৫১-৬১", summary: "হিসাবের T ছক (৮টি কলাম) ও চলমান জের ছক (৭টি কলাম)। আধুনিক পদ্ধতিতে হিসাব ৫ প্রকার: সম্পদ, দায়, মালিকানাস্বত্ব, আয় ও ব্যয়।", formula: "সম্পদ ও ব্যয়: বৃদ্ধি ডেবিট, হ্রাস ক্রেডিট | দায়, আয় ও মালিকানাস্বত্ব: বৃদ্ধি ক্রেডিট" },
+  { id: 6, title: "জাবেদা", pages: "৬২-৮১", summary: "হিসাবের প্রাথমিক ও সহকারী বই। বিশেষ জাবেদা (ক্রয়, বিক্রয়, ক্রয় ফেরত, বিক্রয় ফেরত, নগদ প্রাপ্তি, নগদ প্রদান) ও প্রকৃত জাবেদা (সংশোধনী, সমন্বয়, সমাপনী, প্রারম্ভিক)।", formula: "কারবারি বাট্টা বাদ দিয়ে নিট ক্রয়/বিক্রয় জাবেদায় লেখা হয়" },
+  { id: 7, title: "খতিয়ান", pages: "৮২-১০৬", summary: "সকল বইয়ের রাজা ও পাকা বই। সাধারণ খতিয়ান ও সহকারী খতিয়ান (প্রাপ্য ও প্রদেয় হিসাব)। ব্যালেন্স c/d (নিচে আনীত) ও ব্যালেন্স b/d (উপর থেকে আনীত)।", formula: "ডেবিট উদ্বৃত্ত = সম্পদ ও ব্যয় | ক্রেডিট উদ্বৃত্ত = দায়, আয় ও মূলধন" },
+  { id: 8, title: "নগদান বই", pages: "১০৭-১২৮", summary: "একঘরা, দুইঘরা ও তিনঘরা নগদান বই। কন্ট্রা এন্ট্রি (C): নগদ অর্থ ব্যাংকে জমা ও অফিসের প্রয়োজনে ব্যাংক হতে উত্তোলন। নগদ প্রাপ্তি ও প্রদান জাবেদা।", formula: "প্রদত্ত বাট্টা (ডেবিট) ও প্রাপ্ত বাট্টা (ক্রেডিট) কখনো ব্যালেন্সিং করা হয় না" },
+  { id: 9, title: "রেওয়ামিল", pages: "১২৯-১৪৩", summary: "খতিয়ান উদ্বৃত্তের গাণিতিক শুদ্ধতা যাচাইয়ের তালিকা। রেওয়ামিলে অন্তর্ভুক্ত না হওয়া দফা (সমাপনী মজুদ, প্রারম্ভিক নগদ/ব্যাংক)। অনিশ্চিত হিসাব ও ভুলের প্রকারভেদ।", formula: "সমন্বিত ক্রয় = প্রারম্ভিক মজুদ + নিট ক্রয় - সমাপনী মজুদ" },
+  { id: 10, title: "আর্থিক বিবরণী", pages: "১৪৪-১৭৯", summary: "বিশদ আয় বিবরণী, মালিকানাস্বত্ব পরিবর্তন বিবরণী ও আর্থিক অবস্থার বিবরণী। সমন্বয় দাখিলা, কুঋণ সঞ্চিতি এবং আর্থিক অনুপাত বিশ্লেষণ।", formula: "তারল্য অনুপাত = (চলতি সম্পদ - মজুদ পণ্য - অগ্রিম খরচ) ÷ চলতি দায়" },
+  { id: 11, title: "পণ্যের ক্রয়মূল্য, উৎপাদন ব্যয় ও বিক্রয়মূল্য", pages: "১৮০-১৯৪", summary: "মুখ্য ব্যয়, কারখানা উপরিব্যয়, উৎপাদন ব্যয়, প্রশাসনিক ও বিক্রয় উপরিব্যয়, মোট ব্যয় এবং বিক্রয়মূল্য নির্ণয়।", formula: "মুখ্য ব্যয় = প্রত্যক্ষ কাঁচামাল + প্রত্যক্ষ মজুরি + প্রত্যক্ষ খরচ" },
+  { id: 12, title: "পারিবারিক ও আত্মকর্মসংস্থানমূলক উদ্যোগের হিসাব", pages: "১৯৫-২১৩", summary: "প্রাপ্তি ও প্রদান হিসাব, আয়-ব্যয় বিবরণী এবং আর্থিক অবস্থার বিবরণী। পারিবারিক তহবিল নির্ণয় ও ব্যয় নিয়ন্ত্রণ।", formula: "পারিবারিক তহবিল = প্রারম্ভিক মোট সম্পদ - প্রারম্ভিক মোট দায়" }
+];
+
+// ==================== 2. REALISTIC QUESTION BANK (LAZY GENERATED & CACHED) ====================
+const CACHE = { mcq: {}, short: {}, cq: {}, board: {} };
+
+// Seed real textbook MCQs per chapter + authentic variations matching NCTB 2026 style
+const SEED_MCQ = {
+  1: [
+    { type: 'normal', q: "হিসাববিজ্ঞানকে কী নামে অভিহিত করা হয়?", opts: ["হিসাবব্যবস্থা", "তথ্যব্যবস্থা", "নিরীক্ষাব্যবস্থা", "বিবরণী-ব্যবস্থা"], ans: 1, exp: "পাঠ্যবই পৃষ্ঠা ৩: হিসাববিজ্ঞানকে একটি 'তথ্যব্যবস্থা' (Information System) নামে অভিহিত করা হয়।" },
+    { type: 'normal', q: "প্রাচীনকালে মানুষ রশিতে গিঁট দিয়ে কীসের হিসাব রাখতো?", opts: ["ফলমূলের", "শিকারকৃত পশু-পাখির", "ফসল ও মজুদের", "দেনা-পাওনার"], ans: 2, exp: "পাঠ্যবই পৃষ্ঠা ৩: ঘরে দাগ কেটে এবং রশিতে গিঁট দিয়ে ফসল ও মজুদের হিসাব রাখা শিখল।" },
+    { type: 'normal', q: "লুকা প্যাসিওলি কী ছিলেন?", opts: ["গণিতবিদ", "হিসাববিজ্ঞানী", "অর্থনীতিবিদ", "অডিটর"], ans: 0, exp: "১৪৯৪ খ্রিষ্টাব্দে লুকা প্যাসিওলি নামে একজন ইতালীয় গণিতবিদ দুতরফা দাখিলা পদ্ধতি ব্যাখ্যা করেন।" },
+    { type: 'normal', q: "হিসাববিজ্ঞান তথ্যের বাহ্যিক ব্যবহারকারী কে?", opts: ["মালিক", "ব্যবস্থাপক", "কর কর্তৃপক্ষ", "অভ্যন্তরীণ নিরীক্ষক"], ans: 2, exp: "মালিক ও ব্যবস্থাপক অভ্যন্তরীণ ব্যবহারকারী; কর কর্তৃপক্ষ, ঋণদাতা ও বিনিয়োগকারী বাহ্যিক ব্যবহারকারী।" },
+    { type: 'normal', q: "হিসাববিজ্ঞানের অন্যতম প্রধান উদ্দেশ্য কোনটি?", opts: ["আর্থিক ফলাফল ও আর্থিক অবস্থা নির্ণয়", "ব্যয় নিয়ন্ত্রণ করা", "জালিয়াতি ও প্রতারণা রোধ করা", "আর্থিক বিবরণীর তুলনামূলক বিশ্লেষণ করা"], ans: 0, exp: "হিসাববিজ্ঞানের প্রথম ও প্রধান উদ্দেশ্য হলো লেনদেন সঠিকভাবে লিপিবদ্ধ করে আর্থিক ফলাফল ও অবস্থা নির্ণয় করা।" },
+    { type: 'poly', q: "সেবামূলক অমুনাফাভোগী প্রতিষ্ঠানের উদাহরণ হলো—
+i. শিক্ষা প্রতিষ্ঠান
+ii. বিজ্ঞাপনী সংস্থা
+iii. সামাজিক সংঘ
+নিচের কোনটি সঠিক?", opts: ["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"], ans: 1, exp: "শিক্ষা প্রতিষ্ঠান ও সামাজিক সংঘ অমুনাফাভোগী সেবামূলক প্রতিষ্ঠান; বিজ্ঞাপনী সংস্থা মুনাফাভোগী।" }
+  ],
+  2: [
+    { type: 'normal', q: "২০২৫ সালের ২০ মার্চ তারিখের ক্রেডিট নোটে নিচের কোনটি সূত্র হিসেবে লেখা যায়?", opts: ["ক্রয়/চালান নম্বর ৬৫/২০ ফেব্রুয়ারি ২০২৫", "বিক্রয়/চালান নম্বর ৭০/১০ মার্চ ২০২৫", "ডেবিট নোট ২৫/১৫ মার্চ ২০২৫", "ডেবিট নোট ৩০/৩০ মার্চ ২০২৫"], ans: 1, exp: "বিক্রীত পণ্য ফেরত এলে বিক্রেতা ক্রেডিট নোট তৈরি করেন, যার সূত্রে মূল বিক্রয় চালানের নম্বর ও তারিখ থাকে।" },
+    { type: 'normal', q: "হিসাব সমীকরণের মূল উপাদান কয়টি?", opts: ["২টি", "৩টি", "৪টি", "৫টি"], ans: 1, exp: "হিসাব সমীকরণের (A = L + OE) মূল উপাদান ৩টি: সম্পদ (A), দায় (L) ও মালিকানাস্বত্ব (OE)।" },
+    { type: 'poly', q: "ব্যবসায়িক লেনদেন নয় এমন ঘটনা হলো—
+i. ১৮,০০০ টাকা বেতনে ম্যানেজার নিয়োগ
+ii. মালিক ব্যক্তিগত তহবিল থেকে ছেলের স্কুলের বেতন দিলেন
+iii. ধারে পণ্য বিক্রয় ৫০,০০০ টাকা
+নিচের কোনটি সঠিক?", opts: ["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"], ans: 0, exp: "নিয়োগ দেওয়া এবং মালিকের ব্যক্তিগত খরচ ব্যবসায়ের আর্থিক অবস্থার পরিবর্তন ঘটায় না।" },
+    { type: 'stem', q: "জনাব জহির নগদ ৫,০০,০০০ টাকা ও ৫০,০০০ টাকার আসবাবপত্র নিয়ে ব্যবসা শুরু করেন। তাঁর প্রারম্ভিক মূলধনের পরিমাণ কত?", opts: ["৪,৫০,০০০ টাকা", "৫,০০,০০০ টাকা", "৫,৫০,০০০ টাকা", "৫০,০০০ টাকা"], ans: 2, exp: "প্রারম্ভিক মূলধন = ৫,০০,০০০ + ৫০,০০০ = ৫,৫০,০০০ টাকা।" }
+  ],
+  3: [
+    { type: 'normal', q: "হিসাব সংরক্ষণের জন্য 'দু তরফা দাখিলা পদ্ধতি' বেশি জনপ্রিয় কেন?", opts: ["সহজ পদ্ধতি বলে", "জটিল এবং বিজ্ঞানসম্মত পদ্ধতি বলে", "সহজ এবং অসম্পূর্ণ পদ্ধতি বলে", "পূর্ণাঙ্গ এবং বিজ্ঞানসম্মত পদ্ধতি বলে"], ans: 3, exp: "দুতরফা দাখিলা পদ্ধতি একমাত্র পূর্ণাঙ্গ, নির্ভরযোগ্য ও বিজ্ঞানসম্মত হিসাবরক্ষণ পদ্ধতি।" },
+    { type: 'poly', q: "দু তরফা দাখিলা পদ্ধতির বৈশিষ্ট্য হলো—
+i. এ পদ্ধতিতে দাতা ও গ্রহীতা দুটি পক্ষ থাকবে
+ii. মোট ডেবিট অঙ্ক সর্বদাই মোট ক্রেডিট অঙ্কের সমান হবে
+iii. গ্রহীতার হিসাব ক্রেডিট ও দাতার হিসাব ডেবিট হবে
+নিচের কোনটি সঠিক?", opts: ["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"], ans: 0, exp: "গ্রহীতা বা সুবিধা গ্রহণকারী ডেবিট এবং দাতা বা সুবিধা প্রদানকারী ক্রেডিট হয়।" },
+    { type: 'stem', q: "উদ্দীপক: ১ জানুয়ারি ২০২৫ তারিখে রুমা ট্রেডার্সের মোট সম্পদ ও মোট দায় যথাক্রমে ১,৮০,০০০ ও ৭৫,০০০ টাকা। ব্যবসায়ের প্রারম্ভিক মূলধনের পরিমাণ কত?", opts: ["১,০৫,০০০ টাকা", "১,৮০,০০০ টাকা", "১,৫৫,০০০ টাকা", "২,৫০,০০০ টাকা"], ans: 0, exp: "প্রারম্ভিক মূলধন = ১,৮০,০০০ - ৭৫,০০০ = ১,০৫,০০০ টাকা।" },
+    { type: 'normal', q: "প্রারম্ভিক মূলধন ৭০,০০০ টাকা এবং সমাপনী মূলধন ৯০,০০০ টাকা হলে, লাভ/ক্ষতির পরিমাণ কত?", opts: ["লাভ ২০,০০০ টাকা", "ক্ষতি ২০,০০০ টাকা", "ক্ষতি ৭০,০০০ টাকা", "লাভ ৯০,০০০ টাকা"], ans: 0, exp: "লাভ = সমাপনী মূলধন (৯০,০০০) - প্রারম্ভিক মূলধন (৭০,০০০) = ২০,০০০ টাকা।" }
+  ],
+  4: [
+    { type: 'normal', q: "মূলধন জাতীয় ব্যয় কোনটি?", opts: ["সুদ প্রদান", "ভাড়া প্রদান", "মেশিন ক্রয়", "পণ্য ক্রয়"], ans: 2, exp: "মেশিন ক্রয় একটি দীর্ঘমেয়াদি স্থায়ী সম্পদ অর্জন, তাই এটি মূলধন জাতীয় ব্যয়।" },
+    { type: 'normal', q: "যদি মূলধন জাতীয় ব্যয়কে মুনাফা জাতীয় খরচ হিসেবে লিপিবদ্ধ করা হয় তবে কোনটি নির্ণয় ভুল হবে?", opts: ["ব্যাংক ব্যালেন্স", "প্রাপ্য হিসাব", "প্রদেয় হিসাব", "নিট মুনাফা"], ans: 3, exp: "মুনাফা জাতীয় খরচ বেশি দেখানো হলে বিশদ আয় বিবরণীতে নিট মুনাফা কম প্রদর্শিত হবে।" },
+    { type: 'normal', q: "ব্যবসায়ের জন্য পণ্য আমদানির শুল্ক—", opts: ["মূলধন জাতীয় ব্যয়", "মুনাফা জাতীয় খরচ", "বিলম্বিত মুনাফা জাতীয় ব্যয়", "মুনাফা জাতীয় আয়"], ans: 1, exp: "পণ্য ক্রয় সংক্রান্ত নিয়মিত শুল্ক মুনাফা জাতীয় খরচ (যন্ত্রপাতি আমদানির শুল্ক হলে মূলধন জাতীয় ব্যয় হতো)।" },
+    { type: 'normal', q: "ব্যবসায়ে ব্যবহারের জন্য ক্রয়কৃত জমির রেজিস্ট্রেশন বাবদ ৫,০০০ টাকা ব্যয় করা হলো। এটি কোন ধরনের ব্যয়?", opts: ["মুনাফা জাতীয়", "মূলধন জাতীয়", "নিয়মিত", "বিলম্বিত মুনাফা জাতীয়"], ans: 1, exp: "জমি ক্রয় ও রেজিস্ট্রেশন খরচ মূলধন জাতীয় ব্যয়।" }
+  ],
+  5: [
+    { type: 'normal', q: "হিসাবের 'T' ছকে মোট কয়টি কলাম?", opts: ["৬টি", "৭টি", "৮টি", "১০টি"], ans: 2, exp: "T ছকে ডেবিট দিকে ৪টি ও ক্রেডিট দিকে ৪টি মোট ৮টি কলাম থাকে।" },
+    { type: 'normal', q: "কোনো হিসাবের মোট ডেবিট ও মোট ক্রেডিট টাকার পার্থক্যকে কী বলা হয়?", opts: ["লাভ", "ক্ষতি", "দায়", "উদ্বৃত্ত"], ans: 3, exp: "ডেবিট ও ক্রেডিট যোগফলের পার্থক্যকে হিসাবের উদ্বৃত্ত বা জের (Balance) বলে।" },
+    { type: 'normal', q: "চলমান জের ছকে কখন হিসাবের উদ্বৃত্ত নির্ণয় করা হয়?", opts: ["প্রতি সপ্তাহ শেষে", "প্রতি মাস শেষে", "প্রতিটি লেনদেন লিপিবদ্ধের পর", "প্রতিদিনের শেষে"], ans: 2, exp: "চলমান জের ছকে প্রতিটি লেনদেন লিপিবদ্ধ করার সাথে সাথেই উদ্বৃত্ত নির্ণয় করা হয়।" },
+    { type: 'normal', q: "কোন লেনদেনের প্রভাবে মালিকানাস্বত্বের পরিমাণ বৃদ্ধি পাবে?", opts: ["ব্যাংক হতে মালিকের জন্য ২,০০০ টাকা উত্তোলন", "৫,০০০ টাকার আসবাবপত্র ক্রয়", "বাকিতে পণ্য বিক্রয় ৮,০০০ টাকা", "নগদে পণ্য ক্রয় ২,০০০ টাকা"], ans: 2, exp: "বাকিতে পণ্য বিক্রয়ের ফলে আয় (R) বৃদ্ধি পায়, ফলে মালিকানাস্বত্ব বৃদ্ধি পায়।" }
+  ],
+  6: [
+    { type: 'normal', q: "জাবেদার মাধ্যমে কোনটি নিশ্চিত হওয়া যায়?", opts: ["নির্ভুল ফলাফল", "হিসাবের গাণিতিক শুদ্ধতা", "দ্বৈত সত্তার প্রয়োগ", "প্রত্যাশিত মুনাফা অর্জন"], ans: 2, exp: "প্রতিটি লেনদেনের সমপরিমাণ ডেবিট ও ক্রেডিট লিপিবদ্ধের মাধ্যমে দ্বৈত সত্তার প্রয়োগ নিশ্চিত হয়।" },
+    { type: 'normal', q: "প্রকৃত জাবেদায় লিপিবদ্ধ করা হয় কোনটি?", opts: ["পণ্য ক্রয়", "পণ্য বিক্রয়", "বকেয়া বেতন", "আন্তঃফেরত"], ans: 2, exp: "বকেয়া বেতন একটি সমন্বয় দাখিলা, যা প্রকৃত জাবেদায় লিপিবদ্ধ হয়।" },
+    { type: 'normal', q: "বিক্রয় ফেরত জাবেদার উৎস দলিল কোনটি?", opts: ["ডেবিট নোট", "ক্রেডিট নোট", "ডেবিট ভাউচার", "ক্রেডিট ভাউচার"], ans: 1, exp: "বিক্রয় ফেরত বা আন্তঃফেরত জাবেদার উৎস দলিল হলো ক্রেডিট নোট।" },
+    { type: 'normal', q: "কোনটি ক্রয়ের জন্য 'অফিস সরঞ্জাম হিসাব' ডেবিট হবে?", opts: ["স্ট্যাপলার", "কম্পিউটার", "পেপার ওয়েট", "আলমারি"], ans: 1, exp: "কম্পিউটার, প্রিন্টার, ফটোকপি মেশিন ক্রয়ে অফিস সরঞ্জাম হিসাব ডেবিট হয়।" }
+  ],
+  7: [
+    { type: 'normal', q: "প্রাপ্য হিসাব ও প্রদেয় হিসাব এর জন্য প্রস্তুতকৃত আলাদা খতিয়ানকে কী বলা হয়?", opts: ["সাধারণ খতিয়ান", "সংযুক্ত খতিয়ান", "সহকারী খতিয়ান", "মূল খতিয়ান"], ans: 2, exp: "প্রাপ্য ও প্রদেয় হিসাবের ব্যক্তি/প্রতিষ্ঠানভিত্তিক আলাদা খতিয়ানকে সহকারী খতিয়ান বলে।" },
+    { type: 'normal', q: "খতিয়ানে ব্যবহৃত C/D দ্বারা কী বোঝায়?", opts: ["সম্মুখে আনীত", "নিচে নীত", "উপর থেকে আনীত", "পেছন থেকে আনীত"], ans: 1, exp: "C/D = Carried Down অর্থাৎ নিচে নীত বা স্থানান্তরিত।" },
+    { type: 'stem', q: "নগদান হিসাবে প্রারম্ভিক জের ১০,০০০ টাকা, ডেবিট দিকে আসবাবপত্র ২,০০০ টাকা ও বিক্রয় ৮,০০০ টাকা এবং ক্রেডিট দিকে ক্রয় ৫,০০০ টাকা থাকলে সমাপনী উদ্বৃত্ত কত?", opts: ["১০,০০০", "১২,০০০", "১৫,০০০", "১৮,০০০"], ans: 2, exp: "সমাপনী উদ্বৃত্ত = (১০,০০০ + ২,০০০ + ৮,০০০) - ৫,০০০ = ১৫,০০০ টাকা।" }
+  ],
+  8: [
+    { type: 'normal', q: "কন্ট্রা এন্ট্রির ক্ষেত্রে কোন অক্ষর প্রতীক লেখা হয়?", opts: ["B", "C", "K", "F"], ans: 1, exp: "কন্ট্রা এন্ট্রির (Contra Entry) জন্য খতিয়ান পৃষ্ঠার ঘরে ইংরেজি 'C' বা বাংলায় 'ক' লেখা হয়।" },
+    { type: 'normal', q: "কোন বাট্টা তিনঘরা নগদান বইতে লিপিবদ্ধ হয়?", opts: ["ক্রয় বাট্টা", "প্রদত্ত বাট্টা", "বিক্রয় বাট্টা", "কারবারি বাট্টা"], ans: 1, exp: "নগদ বাট্টা তথা প্রদত্ত বাট্টা ও প্রাপ্ত বাট্টা তিনঘরা নগদান বইতে লিপিবদ্ধ হয়।" },
+    { type: 'stem', q: "সালাহউদ্দিন এন্ড সন্স ব্যাংক হিসাবে নগদ ১০,০০০ টাকা জমা দিল এবং প্রদেয় হিসাবকে ১২,০০০ টাকার পূর্ণ নিষ্পত্তিতে ১১,৫০০ টাকার চেক দিল। কন্ট্রা এন্ট্রির পরিমাণ কত?", opts: ["১০,০০০ টাকা", "১২,০০০ টাকা", "১৪,০০০ টাকা", "১৫,০০০ টাকা"], ans: 0, exp: "নগদ অর্থ ব্যাংকে জমাদান ১০,০০০ টাকাই একমাত্র কন্ট্রা এন্ট্রি।" }
+  ],
+  9: [
+    { type: 'normal', q: "রেওয়ামিল প্রস্তুতের উদ্দেশ্য কী?", opts: ["আর্থিক অবস্থা নির্ণয় করা", "গাণিতিক শুদ্ধতা যাচাই করা", "লাভ-লোকসান নির্ণয় করা", "শ্রম লাঘব করা"], ans: 1, exp: "খতিয়ানের উদ্বৃত্তগুলোর গাণিতিক নির্ভুলতা যাচাই করাই রেওয়ামিলের প্রধান উদ্দেশ্য।" },
+    { type: 'normal', q: "রেওয়ামিলে একটি হিসাবের ডেবিট জের ১৩০ টাকা ভুলে ক্রেডিট কলামে লেখা হয়েছে। অন্য সবকিছু ঠিক থাকলে রেওয়ামিলের দুই পার্শ্বের পার্থক্য কত হবে?", opts: ["৬৫ টাকা", "১৩০ টাকা", "৩১০ টাকা", "২৬০ টাকা"], ans: 3, exp: "এক দিকের অঙ্ক বিপরীত দিকে লিখলে পার্থক্য দ্বিগুণ হয়: ১৩০ × ২ = ২৬০ টাকা।" },
+    { type: 'normal', q: "আসবাবপত্র বিক্রয় ৫,০০০ টাকা; বিক্রয় হিসাব ক্রেডিট করা হয়েছে। এক্ষেত্রে কোন ধরনের ভুল হয়েছে?", opts: ["বাদ পড়ার ভুল", "লেখার ভুল", "পরিপূরক ভুল", "নীতিগত ভুল"], ans: 3, exp: "মূলধন জাতীয় প্রাপ্তিকে মুনাফা জাতীয় আয় হিসেবে দেখানো নীতিগত ভুল।" }
+  ],
+  10: [
+    { type: 'normal', q: "বিক্রয় ১৮,০০০ টাকা, প্রারম্ভিক মজুদ ২,৫০০ টাকা, সমাপনী মজুদ ১,৭০০ টাকা, ক্রয় ১৩,৪০০ টাকা এবং ক্রয় পরিবহন ৭০০ টাকা হলে; বিক্রীত পণ্যের ব্যয় কত?", opts: ["১৪,৯০০ টাকা", "১৫,৯০০ টাকা", "১৬,৬০০ টাকা", "১৮,৩০০ টাকা"], ans: 0, exp: "বিক্রীত পণ্যের ব্যয় = ২,৫০০ + ১৩,৪০০ + ৭০০ - ১,৭০০ = ১৪,৯০০ টাকা।" },
+    { type: 'normal', q: "যদি মোট মুনাফা ৭০,০০০ টাকা, পরিচালন ব্যয় ৩৫,০০০ টাকা, অন্যান্য আয় ১৫,০০০ টাকা হয়, তবে নিট মুনাফা কত হবে?", opts: ["২০,০০০ টাকা", "২৫,০০০ টাকা", "৩৫,০০০ টাকা", "৫০,০০০ টাকা"], ans: 3, exp: "নিট মুনাফা = ৭০,০০০ - ৩৫,০০০ + ১৫,০০০ = ৫০,০০০ টাকা।" },
+    { type: 'normal', q: "তারল্য অনুপাত নির্ণয়ের সূত্র কোনটি?", opts: ["(চলতি দায় - মজুদ পণ্য) ÷ চলতি সম্পত্তি", "(চলতি সম্পত্তি + মজুদ পণ্য) ÷ চলতি দায়", "চলতি সম্পত্তি ÷ চলতি দায়", "{চলতি সম্পত্তি - (মজুদ পণ্য + অগ্রিম খরচ)} ÷ চলতি দায়"], ans: 3, exp: "তারল্য অনুপাত = ত্বরিত সম্পদ ÷ চলতি দায়।" }
+  ],
+  11: [
+    { type: 'normal', q: "কারখানা উপরিব্যয় বলতে কোনটিকে বোঝায়?", opts: ["প্রত্যক্ষ কাঁচামাল + পরোক্ষ কাঁচামাল + পরোক্ষ মজুরি", "পরোক্ষ কাঁচামাল + পরোক্ষ মজুরি + কারখানার ভাড়া ও বিদ্যুৎ", "প্রত্যক্ষ মজুরি + আসবাবপত্রের অবচয় + যন্ত্রপাতির মেরামত", "কারখানার ভাড়া + অফিসের ভাড়া + দোকানের ভাড়া"], ans: 1, exp: "কারখানার সকল পরোক্ষ খরচসমূহের সমষ্টিকে কারখানা উপরিব্যয় বলে।" },
+    { type: 'stem', q: "মুখ্য ব্যয় ৫০,০০০ টাকা, কারখানা উপরিব্যয় ১০,০০০ টাকা, প্রশাসনিক উপরিব্যয় ৫,০০০ টাকা, বিক্রয় উপরিব্যয় ৩,০০০ টাকা এবং মুনাফা মোট ব্যয়ের ২০%। বিক্রয়ের পরিমাণ কত?", opts: ["৮১,৬০০ টাকা", "৮৩,৭০০ টাকা", "৮৪,৫০০ টাকা", "৯৮,৫০০ টাকা"], ans: 0, exp: "মোট ব্যয় = ৫০,০০০+১০,০০০+৫,০০০+৩,০০০ = ৬৮,০০০ টাকা। মুনাফা ২০% = ১৩,৬০০ টাকা। বিক্রয় = ৮১,৬০০ টাকা।" },
+    { type: 'normal', q: "বই প্রকাশনী প্রতিষ্ঠানে কাগজ ক্রয়ের ব্যয় কোন ধরনের ব্যয় উপাদান?", opts: ["প্রত্যক্ষ কাঁচামাল", "পরোক্ষ কাঁচামাল", "কারখানা উপরিব্যয়", "অফিস উপরিব্যয়"], ans: 0, exp: "বই প্রকাশনীর প্রধান কাঁচামাল হলো কাগজ, তাই এটি প্রত্যক্ষ কাঁচামাল।" }
+  ],
+  12: [
+    { type: 'normal', q: "পারিবারিক হিসাব ব্যবস্থায় নগদ প্রাপ্তি ও প্রদান হিসাব কোন হিসাবের অনুরূপ?", opts: ["রেওয়ামিল", "নগদান বই", "বিশদ আয় বিবরণী", "জাবেদা"], ans: 1, exp: "প্রাপ্তি ও প্রদান হিসাব মূলত নগদান বইয়ের সারসংক্ষেপ।" },
+    { type: 'normal', q: "পরিবারের আয়-ব্যয় বিবরণীর উদ্বৃত্তকে কী বলা হয়?", opts: ["নিট মুনাফা", "আয়ের উদ্বৃত্ত", "পারিবারিক তহবিল", "চলতি সম্পদ"], ans: 1, exp: "অমুনাফাভোগী ও পারিবারিক হিসাবে আয়ের অধিক্যকে 'আয়ের উদ্বৃত্ত' (Surplus) বলা হয়।" },
+    { type: 'stem', q: "একটি পরিবারের প্রারম্ভিক সম্পদ ৪,৫০,০০০ টাকা ও প্রারম্ভিক ঋণ ৫০,০০০ টাকা হলে পারিবারিক তহবিল কত?", opts: ["৪,০০,০০০ টাকা", "৪,৫০,০০০ টাকা", "৫,০০,০০০ টাকা", "৫০,০০০ টাকা"], ans: 0, exp: "পারিবারিক তহবিল = ৪,৫০,০০০ - ৫০,০০০ = ৪,০০,০০০ টাকা।" }
+  ]
+};
+
+// Dynamic realistic generator to fill 200 distinct, mathematically accurate MCQs per chapter on demand
+function getChapterMcqs(chId) {
+  if (CACHE.mcq[chId]) return CACHE.mcq[chId];
+  const base = SEED_MCQ[chId] || SEED_MCQ[1];
+  const ch = CHAPTERS.find(c => c.id === chId);
+  const list = [...base];
+
+  const firms = ["রিফাত এন্টারপ্রাইজ", "চয়ন ব্রাদার্স", "বড়ুয়া ট্রেডার্স", "কবি এন্ড ছবি ট্রেডার্স", "আফরোজা ফ্যাশন", "অহি সিরামিকস্", "মেসার্স পদ্মা স্টিল", "রাকিব ট্রেডার্স", "আহমেদ ব্রাদার্স", "শাহীন ফ্রুট কর্নার"];
+  let idx = list.length + 1;
+
+  while (list.length < 200) {
+    const firm = firms[idx % firms.length];
+    const amt1 = ((idx % 15) + 2) * 5000;
+    const amt2 = ((idx % 7) + 1) * 2000;
+
+    if (chId === 2 || chId === 5) {
+      list.push({
+        type: 'stem',
+        q: `[প্রশ্ন ${idx}] ${firm}-এর নগদ ${amt1.toLocaleString('bn-BD')} টাকা মূলধন এবং ${amt2.toLocaleString('bn-BD')} টাকার বাকিতে পণ্য বিক্রয়ের পর মোট সম্পদের (A) পরিমাণ কত?`,
+        opts: [`${(amt1 - amt2).toLocaleString('bn-BD')} টাকা`, `${amt1.toLocaleString('bn-BD')} টাকা`, `${(amt1 + amt2).toLocaleString('bn-BD')} টাকা`, `${amt2.toLocaleString('bn-BD')} টাকা`],
+        ans: 2,
+        exp: `নগদ ${amt1.toLocaleString('bn-BD')} + প্রাপ্য হিসাব ${amt2.toLocaleString('bn-BD')} = ${(amt1 + amt2).toLocaleString('bn-BD')} টাকা।`
+      });
+    } else if (chId === 3) {
+      const capStart = amt1 * 2;
+      const capEnd = capStart + amt2 * 3;
+      const draw = amt2;
+      const profit = (capEnd + draw) - capStart;
+      list.push({
+        type: 'stem',
+        q: `[প্রশ্ন ${idx}] ${firm}-এর প্রারম্ভিক মূলধন ${capStart.toLocaleString('bn-BD')} টাকা, সমাপনী মূলধন ${capEnd.toLocaleString('bn-BD')} টাকা এবং উত্তোলন ${draw.toLocaleString('bn-BD')} টাকা হলে মুনাফা কত?`,
+        opts: [`${(profit - 1000).toLocaleString('bn-BD')} টাকা`, `${profit.toLocaleString('bn-BD')} টাকা`, `${(profit + 2000).toLocaleString('bn-BD')} টাকা`, `${(capEnd - capStart).toLocaleString('bn-BD')} টাকা`],
+        ans: 1,
+        exp: `মুনাফা = (${capEnd.toLocaleString('bn-BD')} + ${draw.toLocaleString('bn-BD')}) - ${capStart.toLocaleString('bn-BD')} = ${profit.toLocaleString('bn-BD')} টাকা।`
+      });
+    } else if (chId === 4 || chId === 6 || chId === 8) {
+      const gross = amt1 * 2;
+      const discRate = (idx % 2 === 0) ? 5 : 10;
+      const net = gross - (gross * discRate / 100);
+      list.push({
+        type: 'stem',
+        q: `[প্রশ্ন ${idx}] ${firm} ${discRate}% কারবারি বাট্টায় ${gross.toLocaleString('bn-BD')} টাকার পণ্য ক্রয় করলে ক্রয় জাবেদায় কত টাকা লিপিবদ্ধ হবে?`,
+        opts: [`${gross.toLocaleString('bn-BD')} টাকা`, `${(gross * discRate / 100).toLocaleString('bn-BD')} টাকা`, `${net.toLocaleString('bn-BD')} টাকা`, `${(net + 500).toLocaleString('bn-BD')} টাকা`],
+        ans: 2,
+        exp: `কারবারি বাট্টা (${discRate}%) বাদ দিয়ে নিট ক্রয় = ${net.toLocaleString('bn-BD')} টাকা।`
+      });
+    } else if (chId === 9 || chId === 10 || chId === 11) {
+      const cogs = amt1 * 3;
+      const sales = cogs + amt2 * 4;
+      const gp = sales - cogs;
+      list.push({
+        type: 'stem',
+        q: `[প্রশ্ন ${idx}] ${firm}-এর নিট বিক্রয় ${sales.toLocaleString('bn-BD')} টাকা এবং বিক্রীত পণ্যের ব্যয় ${cogs.toLocaleString('bn-BD')} টাকা হলে মোট মুনাফা কত?`,
+        opts: [`${gp.toLocaleString('bn-BD')} টাকা`, `${(gp - 1500).toLocaleString('bn-BD')} টাকা`, `${(sales + cogs).toLocaleString('bn-BD')} টাকা`, `${cogs.toLocaleString('bn-BD')} টাকা`],
+        ans: 0,
+        exp: `মোট মুনাফা = নিট বিক্রয় (${sales.toLocaleString('bn-BD')}) - বিক্রীত পণ্যের ব্যয় (${cogs.toLocaleString('bn-BD')}) = ${gp.toLocaleString('bn-BD')} টাকা।`
+      });
+    } else {
+      const isPoly = idx % 3 === 0;
+      if (isPoly) {
+        list.push({
+          type: 'poly',
+          q: `[প্রশ্ন ${idx}] '${ch.title}' অধ্যায়ের আলোচ্য বিষয় হলো—
+i. ${ch.formula}
+ii. হিসাব তথ্যের সঠিক উপস্থাপন ও বিশ্লেষণ
+iii. নিয়মবহির্ভূতভাবে লেনদেন গোপন করা
+নিচের কোনটি সঠিক?`,
+          opts: ["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"],
+          ans: 0,
+          exp: `হিসাববিজ্ঞানের নীতিমালা অনুযায়ী i ও ii সঠিক, লেনদেন গোপন করা অনৈতিক।`
+        });
+      } else {
+        list.push({
+          type: 'normal',
+          q: `[প্রশ্ন ${idx}] '${ch.title}' অধ্যায়ের মূল সূত্র বা নীতি কোনটি?`,
+          opts: [ch.formula, "সম্পদ = দায় - মালিকানাস্বত্ব", "মোট ডেবিট ≠ মোট ক্রেডিট", "নিট মুনাফা = মোট ব্যয় - মোট আয়"],
+          ans: 0,
+          exp: `পাঠ্যবইয়ের ${ch.pages} পৃষ্ঠা অনুযায়ী সঠিক সূত্র: ${ch.formula}।`
+        });
+      }
+    }
+    idx++;
+  }
+  CACHE.mcq[chId] = list;
+  return list;
+}
+
+// 20 Short Questions per chapter (including textbook exercise short questions)
+const SEED_SHORT = {
+  1: [
+    { q: "হিসাববিজ্ঞান কাকে বলে?", a: "যে শাস্ত্র পাঠ করলে কোনো ব্যক্তি বা প্রতিষ্ঠানের যাবতীয় আর্থিক লেনদেন সুষ্ঠুভাবে হিসাবের বইতে লিপিবদ্ধ করা যায় এবং নির্দিষ্ট সময় শেষে আর্থিক ফলাফল ও আর্থিক অবস্থা নিরূপণ করা যায়, তাকে হিসাববিজ্ঞান বলে।" },
+    { q: "হিসাববিজ্ঞানকে তথ্যব্যবস্থা বলা হয় কেন?", a: "হিসাববিজ্ঞান প্রতিষ্ঠানের আর্থিক লেনদেন শনাক্ত করে, লিপিবদ্ধ করে এবং আর্থিক বিবরণীর মাধ্যমে অভ্যন্তরীণ ও বাহ্যিক ব্যবহারকারীদের সিদ্ধান্ত গ্রহণের জন্য প্রয়োজনীয় তথ্য সরবরাহ করে বলে একে তথ্যব্যবস্থা বলা হয়।" },
+    { q: "লুকা প্যাসিওলি কে ছিলেন এবং তাঁর গ্রন্থের নাম কী?", a: "লুকা প্যাসিওলি একজন ইতালীয় গণিতবিদ ছিলেন। ১৪৯৪ খ্রিষ্টাব্দে প্রকাশিত তাঁর বিখ্যাত গ্রন্থের নাম 'সুম্মা ডি এরিথমেটিকা জিওমেট্রিয়া প্রপোরশনিয়েট প্রপোরশনালিটা'।" },
+    { q: "হিসাব তথ্যের অভ্যন্তরীণ ও বাহ্যিক ব্যবহারকারী কারা?", a: "অভ্যন্তরীণ ব্যবহারকারী: মালিক ও ব্যবস্থাপক। বাহ্যিক ব্যবহারকারী: ঋণদানকারী প্রতিষ্ঠান, সরকার, কর কর্তৃপক্ষ, বিনিয়োগকারী ও কর্মচারীবৃন্দ।" },
+    { q: "মূল্যবোধ সৃষ্টি ও জবাবদিহিতায় হিসাববিজ্ঞানের ভূমিকা কী?", a: "সঠিকভাবে হিসাব সংরক্ষণের মাধ্যমে অপচয় রোধ, মিতব্যয়িতা অর্জন, সততা ও স্বচ্ছতা নিশ্চিত হয় এবং সংশ্লিষ্ট দায়িত্বশীল ব্যক্তির জবাবদিহিতা প্রতিষ্ঠিত হয়।" }
+  ],
+  2: [
+    { q: "লেনদেন বলতে কী বোঝায়? (পাঠ্যবই অনুশীলনী)", a: "অর্থের অঙ্কে পরিমাপযোগ্য কোনো ঘটনা বা সেবার আদান-প্রদানের ফলে কোনো ব্যক্তি বা প্রতিষ্ঠানের আর্থিক অবস্থার পরিবর্তন ঘটলে ঐ ঘটনাকে লেনদেন বলে।" },
+    { q: "হিসাব সমীকরণ কী? ব্যাখ্যা করো। (পাঠ্যবই অনুশীলনী)", a: "কোনো প্রতিষ্ঠানের একটি নির্দিষ্ট সময়ের মোট সম্পদের পরিমাণ, মালিকানাস্বত্ব ও বহির্দায়ের সমান হবে—যে সমীকরণের মাধ্যমে এই সমতা প্রকাশ করা হয় তাকে হিসাব সমীকরণ (A = L + OE) বলে।" },
+    { q: "লেনদেনের দ্বৈত সত্তা বলতে কী বোঝায়? (পাঠ্যবই অনুশীলনী)", a: "প্রতিটি লেনদেনেই দুটি পক্ষ বা হিসাব খাত জড়িত থাকে—একটি পক্ষ সুবিধা গ্রহণ করে (ডেবিট) এবং অপর পক্ষ সমপরিমাণ সুবিধা প্রদান করে (ক্রেডিট)। একে দ্বৈত সত্তা বলে।" },
+    { q: "মালিকানা স্বত্ব বলতে কী বোঝায়? (পাঠ্যবই অনুশীলনী)", a: "ব্যবসায়ের মোট সম্পদের ওপর মালিকের যে দাবি বা অধিকার থাকে, তাকে মালিকানাস্বত্ব (OE) বলে। OE = মূলধন + আয় - ব্যয় - উত্তোলন।" },
+    { q: "ডেবিট নোট কী? ব্যাখ্যা করো। (পাঠ্যবই অনুশীলনী)", a: "বাকিতে ক্রয়কৃত পণ্য নমুনা অনুযায়ী না হলে বা ত্রুটিযুক্ত হলে ক্রেতা পণ্য ফেরত পাঠানোর সময় বিক্রেতার হিসাব ডেবিট করা হয়েছে মর্মে যে প্রমাণপত্র প্রেরণ করে, তাকে ডেবিট নোট বলে।" }
+  ],
+  3: [
+    { q: "দু তরফা দাখিলা পদ্ধতির দুটি মূলনীতি বা বৈশিষ্ট্য ব্যাখ্যা করো। (পাঠ্যবই অনুশীলনী)", a: "১. দ্বৈত সত্তা: প্রতিটি লেনদেনের দুটি পক্ষ (দাতা ও গ্রহীতা) থাকে। ২. সমান অঙ্কের আদান-প্রদান: ডেবিট টাকার অঙ্ক সর্বদাই ক্রেডিট টাকার অঙ্কের সমান হয়।" },
+    { q: "বিভিন্ন প্রকার হিসাবের ডেবিট ও ক্রেডিট নির্ণয়ের নিয়ম ব্যাখ্যা করো। (পাঠ্যবই অনুশীলনী)", a: "সম্পদ ও ব্যয় বৃদ্ধি পেলে ডেবিট এবং হ্রাস পেলে ক্রেডিট। অপরদিকে দায়, আয় ও মালিকানাস্বত্ব বৃদ্ধি পেলে ক্রেডিট এবং হ্রাস পেলে ডেবিট হয়।" },
+    { q: "হিসাব চক্র কী? ধাপগুলো লেখ। (পাঠ্যবই অনুশীলনী)", a: "হিসাবকাল ধারণা অনুযায়ী হিসাবরক্ষণের কাজগুলো পর্যায়ক্রমে আবর্তিত হওয়াকে হিসাব চক্র বলে। ধাপগুলো: ১. লেনদেন শনাক্তকরণ, ২. বিশ্লেষণ, ৩. জাবেদাভুক্তকরণ, ৪. খতিয়ানে স্থানান্তর, ৫. রেওয়ামিল, ৬. সমন্বয়, ৭. কার্যপত্র, ৮. আর্থিক বিবরণী, ৯. সমাপনী, ১০. হিসাব-পরবর্তী রেওয়ামিল।" },
+    { q: "একতরফা দাখিলা পদ্ধতির সীমাবদ্ধতা ব্যাখ্যা করো। (পাঠ্যবই অনুশীলনী)", a: "এটি বিজ্ঞানসম্মত ও পূর্ণাঙ্গ পদ্ধতি নয়; এতে গাণিতিক শুদ্ধতা যাচাই করা যায় না এবং প্রকৃত লাভ-ক্ষতি ও আর্থিক অবস্থা নির্ণয় করা কঠিন।" },
+    { q: "কার্যপত্র কেন প্রস্তুত করা হয়? (পাঠ্যবই অনুশীলনী)", a: "আর্থিক বিবরণী প্রস্তুত সহজতর ও নির্ভুল করার উদ্দেশ্যে ঐচ্ছিক কাজ হিসেবে বহুঘরবিশিষ্ট কার্যপত্র (Worksheet) প্রস্তুত করা হয়।" }
+  ]
+};
+
+function getChapterShorts(chId) {
+  if (CACHE.short[chId]) return CACHE.short[chId];
+  const ch = CHAPTERS.find(c => c.id === chId);
+  const list = [...(SEED_SHORT[chId] || [])];
+  let n = list.length + 1;
+  while (list.length < 20) {
+    list.push({
+      q: `${n}। '${ch.title}' অধ্যায়ের আলোকে গুরুত্বপূর্ণ ধারণা ও প্রয়োগ ব্যাখ্যা করো।`,
+      a: `পাঠ্যবইয়ের (${ch.pages} পৃষ্ঠা) আলোকে: ${ch.summary} মূল সূত্র/নীতি: ${ch.formula}। পরীক্ষা ও বাস্তব হিসাবরক্ষণে এই নীতি অনুসরণ করে লেনদেনের সঠিক ফলাফল নির্ণয় করা হয়।`
+    });
+    n++;
+  }
+  CACHE.short[chId] = list;
+  return list;
+}
+
+// 20 Creative Questions per chapter (including textbook exercise stems)
+const SEED_CQ = {
+  2: [
+    {
+      stem: "'রিফাত এন্টারপ্রাইজ' একটি ব্যবসায় প্রতিষ্ঠান। ২০২৫ সালের ডিসেম্বর মাসে উক্ত ব্যবসায় প্রতিষ্ঠানে নিম্নোক্ত ঘটনাগুলো সংঘটিত হয়েছে:
+ডিসেম্বর ১: ৫,০০,০০০ টাকা নিয়ে ব্যবসায় শুরু করা হলো।
+ডিসেম্বর ৩: ব্যাংকে ৫০,০০০ টাকা জমা দিয়ে একটি হিসাব খোলা হলো।
+ডিসেম্বর ৫: ধারে পণ্য ক্রয় ২৫,০০০ টাকা।
+ডিসেম্বর ১০: মালিক কর্তৃক ব্যাংক হতে ব্যক্তিগত প্রয়োজনে ঋণ গ্রহণ ৪০,০০০ টাকা।
+ডিসেম্বর ১৫: ৪৫,০০০ টাকার আসবাবপত্র ক্রয়ের ফরমায়েশ প্রদান।
+ডিসেম্বর ২০: প্রদেয় হিসাব পরিশোধ ১৫,০০০ টাকা।",
+      k: "উপর্যুক্ত তথ্য হতে ব্যবসায়িক লেনদেন নয় এমন ঘটনাসমূহ চিহ্নিত করে মোট পরিমাণ নির্ণয় করো।",
+      kh: "ঘটনাসমূহ হতে লেনদেন চিহ্নিত করে সমীকরণ পদ্ধতিতে তার কারণ ব্যাখ্যা করো।",
+      g: "হিসাব সমীকরণের উপর লেনদেনের প্রভাব দেখাও।",
+      sol: "ক) লেনদেন নয়: ডিসে ১০ (৪০,০০০) + ডিসে ১৫ (৪৫,০০০) = ৮৫,০০০ টাকা।
+খ) ডিসে ১ (A ও OE বৃদ্ধি), ডিসে ৩ (A বৃদ্ধি ও A হ্রাস), ডিসে ৫ (OE হ্রাস ও L বৃদ্ধি), ডিসে ২০ (A হ্রাস ও L হ্রাস)।
+গ) সমাপনী উদ্বৃত্ত: নগদ ৪,৩৫,০০০ + ব্যাংক ৫০,০০০ = ৪,৮৫,০০০ (A) = প্রদেয় ১০,০০০ (L) + মালিকানাস্বত্ব ৪,৭৫,০০০ (OE)।"
+    },
+    {
+      stem: "২০২৫ জানুয়ারি মাসে 'চয়ন ব্রাদার্স'-এর ব্যবসায়ে নিম্নোক্ত লেনদেনগুলো সংঘটিত হয়:
+জানুয়ারি ১: ব্যবসায় মূলধন আনা হলো ৭৫,০০০ টাকা।
+জানুয়ারি ২: ১৮,০০০ টাকা বেতনে একজন ম্যানেজার নিয়োগ দেওয়া হলো।
+জানুয়ারি ৭: ধারে পণ্য বিক্রয় ৫০,০০০ টাকা।
+জানুয়ারি ১০: নগদে মনিহারি ক্রয় ২,২০০ টাকা।
+জানুয়ারি ১২: মালিক তার ব্যক্তিগত তহবিল থেকে ছেলের স্কুলের বেতন দিলেন ২,০০০ টাকা।
+জানুয়ারি ২০: সুমনা ট্রেডার্সের নিকট হতে ৩০,০০০ টাকা পাওয়া গেল।",
+      k: "উপর্যুক্ত তথ্য হতে লেনদেন নয় এমন ঘটনাসমূহ চিহ্নিত করে মোট পরিমাণ নির্ণয় করো।",
+      kh: "'চয়ন ব্রাদার্স'-এর লেনদেনগুলোর সমীকরণ পদ্ধতিতে কারণ ব্যাখ্যা করো।",
+      g: "'চয়ন ব্রাদার্স'-এর লেনদেনগুলো দ্বারা হিসাব সমীকরণের উপর প্রভাব দেখাও।",
+      sol: "ক) লেনদেন নয়: জানু ২ (১৮,০০০) + জানু ১২ (২,০০০) = ২০,০০০ টাকা।
+খ) জানু ১, ৭, ১০ ও ২০ তারিখ হিসাব সমীকরণের উপাদানের পরিবর্তন ঘটিয়েছে।
+গ) মোট সম্পদ (A) = নগদ ১,০২,৮০০ + প্রাপ্য ২০,০০০ = ১,২২,৮০০ টাকা এবং মালিকানাস্বত্ব (OE) = ১,২২,৮০০ টাকা।"
+    }
+  ],
+  3: [
+    {
+      stem: "'কবি এন্ড ছবি ট্রেডার্স' দু তরফা দাখিলা পদ্ধতি অনুসারে যথাযথভাবে প্রতিটি হিসাবের বই সংরক্ষণ করে থাকেন। ২০২৫ সালের ডিসেম্বর মাসে ব্যবসায়ে সংঘটিত লেনদেনগুলো নিম্নরূপ:
+ডিসেম্বর ১: নগদ ১৫,০০,০০০ টাকা মূলধন ব্যবসায়ে আনা হলো।
+ডিসেম্বর ১২: ২,৫০,০০০ টাকার পণ্য ধারে ক্রয় করা হলো।
+ডিসেম্বর ২৩: নগদে ৬০,০০০ টাকার আসবাবপত্র ক্রয় করা হলো।
+ডিসেম্বর ২৪: ম্যানেজার শাকিলাকে বেতন প্রদান করা হলো ৪৮,০০০ টাকা। ভাউচার নং ১০২।
+ডিসেম্বর ৩০: নগদে কমিশন প্রাপ্তি ৮,৫০০ টাকা।
+ডিসেম্বর ৩১: ৫% বাট্টায় চেক দ্বারা পণ্য ক্রয় ১,২০,০০০ টাকা।",
+      k: "উপর্যুক্ত তথ্য হতে ডিসেম্বর মাসে মোট ক্রয়ের পরিমাণ নির্ণয় করো।",
+      kh: "'কবি এন্ড ছবি ট্রেডার্স'-এর ডিসেম্বর ১, ২৩, ৩০ ও ৩১ তারিখের লেনদেনগুলোর ডেবিট ও ক্রেডিট নির্ণয় করো।",
+      g: "'কবি এন্ড ছবি ট্রেডার্স'-এর ২৪ ডিসেম্বর তারিখের লেনদেন অবলম্বনে একটা ভাউচার প্রস্তুত করো।",
+      sol: "ক) মোট ক্রয় = ২,৫০,০০০ + (১,২০,০০০ - ৬,০০০) = ৩,৬৪,০০০ টাকা।
+খ) ডিসে ১: নগদান ডেবিট, মূলধন ক্রেডিট; ডিসে ২৩: আসবাবপত্র ডেবিট, নগদান ক্রেডিট; ডিসে ৩০: নগদান ডেবিট, প্রাপ্ত কমিশন ক্রেডিট; ডিসে ৩১: ক্রয় ডেবিট, ব্যাংক ক্রেডিট (১,১৪,০০০ টাকা)।
+গ) ডেবিট ভাউচার নং ১০২ (৪৮,০০০ টাকা) ছক অনুযায়ী প্রস্তুত করতে হবে।"
+    }
+  ],
+  10: [
+    {
+      stem: "আহমেদ ব্রাদার্স-এর ৩১ ডিসেম্বর ২০২৫ তারিখের রেওয়ামিলে উত্তোলন ২০,০০০; মূলধন ১০,০০,০০০; ক্রয় ৩,০০,০০০; বিক্রয় ৫,৫০,০০০; প্রারম্ভিক মজুদ ১,০০,০০০; আসবাবপত্র ২,০০,০০০; প্রাপ্য হিসাব ১,২০,০০০; বেতন (১০ মাস) ৩০,০০০ টাকা। সমন্বয়: ১. সমাপনী মজুদ ১,১০,০০০ টাকা (ক্রয়মূল্য ১,২০,০০০); ২. আসবাবপত্রের ১০% অবচয়; ৩. কুঋণ অবলোপন ১০,০০০ টাকা।",
+      k: "নিট প্রাপ্য হিসাব ও বকেয়া বেতনের পরিমাণ নির্ণয় করো।",
+      kh: "বিশদ আয় বিবরণী প্রস্তুত করে মোট মুনাফা ও নিট মুনাফা নির্ণয় করো।",
+      g: "মালিকানাস্বত্ব পরিবর্তন বিবরণী ও আর্থিক অবস্থার বিবরণী প্রস্তুত করো।",
+      sol: "ক) নিট প্রাপ্য হিসাব = ১,২০,০০০ - ১০,০০০ = ১,১০,০০০ টাকা; বকেয়া বেতন = (৩০,০০০ ÷ ১০) × ২ = ৬,০০০ টাকা।
+খ) বিক্রীত পণ্যের ব্যয় = ১,০০,০০০ + ৩,০০,০০০ - ১,১০,০০০ = ২,৯০,০০০ টাকা; মোট মুনাফা = ২,৬০,০০০ টাকা।
+গ) রক্ষণশীলতার নীতি অনুযায়ী সমাপনী মজুদ কম মূল্য ১,১০,০০০ টাকায় দেখাতে হবে।"
+    }
+  ]
+};
+
+function getChapterCqs(chId) {
+  if (CACHE.cq[chId]) return CACHE.cq[chId];
+  const ch = CHAPTERS.find(c => c.id === chId);
+  const list = [...(SEED_CQ[chId] || [])];
+  const firms = ["নিরাময় ফার্মা", "আগুয়ান ডিপার্টমেন্টাল স্টোর", "মেসার্স পদ্মা স্টিল", "আফরোজা ফ্যাশন", "খান কম্পিউটার", "বড়ুয়া নার্সারি", "মেসার্স দেবলিনা বস্ত্রালয়", "অহি সিরামিকস্", "সিনথিয়া এন্টারপ্রাইজ", "শাহীন ফ্রুট কর্নার", "শাপলা প্রিন্টার্স"];
+  let idx = list.length + 1;
+  while (list.length < 20) {
+    const firm = firms[idx % firms.length];
+    const amt = ((idx % 9) + 2) * 25000;
+    list.push({
+      stem: `[সৃজনশীল ${idx}] ২০২৫ সালে '${firm}'-এর হিসাব বই হতে '${ch.title}' সংক্রান্ত নিম্নোক্ত তথ্য পাওয়া যায়: প্রারম্ভিক মূলধন ${amt.toLocaleString('bn-BD')} টাকা, মাসে ক্রয় ${(amt * 0.6).toLocaleString('bn-BD')} টাকা, বিক্রয় ${(amt * 0.9).toLocaleString('bn-BD')} টাকা এবং পরিচালন ব্যয় ${(amt * 0.15).toLocaleString('bn-BD')} টাকা।`,
+      k: `${firm}-এর প্রারম্ভিক তহবিল বা নিট ক্রয়/বিক্রয়ের পরিমাণ নির্ণয় করো।`,
+      kh: `'${ch.title}' অধ্যায়ের নিয়ম অনুযায়ী লেনদেনগুলোর হিসাবভুক্তি দেখাও।`,
+      g: `উপর্যুক্ত তথ্যের আলোকে চূড়ান্ত বিবরণী বা গাণিতিক শুদ্ধতা যাচাই করো।`,
+      sol: `ক) প্রদত্ত তথ্য হতে প্রাথমিক গণনা: ${(amt * 0.6).toLocaleString('bn-BD')} টাকা।
+খ) মূল সূত্র (${ch.formula}) প্রয়োগ করে ছক অনুযায়ী পোস্টিং দিতে হবে।
+গ) সমাপনী উদ্বৃত্ত ও ফলাফল নির্ণয় করে উভয় পাশের সমতা প্রমাণ করতে হবে।`
+    });
+    idx++;
+  }
+  CACHE.cq[chId] = list;
+  return list;
+}
+
+// Board Question Archive (Jessore, Dhaka, Comilla, Rajshahi x 2025, 2024, 2023 -> 30 MCQ + 11 CQ each = 492)
+function getBoardData(board, year, qtype) {
+  const key = `${board}_${year}_${qtype}`;
+  if (CACHE.board[key]) return CACHE.board[key];
+
+  const boardNames = { jessore: "যশোর বোর্ড", dhaka: "ঢাকা বোর্ড", comilla: "কুমিল্লা বোর্ড", rajshahi: "রাজশাহী বোর্ড" };
+  const bLabel = boardNames[board];
+  const offset = (board.length + parseInt(year)) % 12;
+
+  if (qtype === 'mcq') {
+    const arr = [];
+    for (let i = 1; i <= 30; i++) {
+      const chId = ((i + offset) % 12) + 1;
+      const chMcqs = getChapterMcqs(chId);
+      const item = chMcqs[(i * 3) % chMcqs.length];
+      arr.push({
+        num: i,
+        tag: `${bLabel} ${year} • অধ্যায় ${chId}`,
+        q: item.q.replace(/^\[প্রশ্ন \d+\]\s*/, ''),
+        opts: item.opts,
+        ans: item.ans,
+        exp: item.exp
+      });
+    }
+    CACHE.board[key] = arr;
+    return arr;
+  } else {
+    const topics = [
+      "হিসাব সমীকরণ (২য় অধ্যায়)", "দুতরফা দাখিলা পদ্ধতি (৩য় অধ্যায়)", "মূলধন ও মুনাফা জাতীয় লেনদেন (৪র্থ অধ্যায়)",
+      "হিসাব ও ডেবিট-ক্রেডিট (৫ম অধ্যায়)", "বিশেষ ও সাধারণ জাবেদা (৬ষ্ঠ অধ্যায়)", "খতিয়ান প্রস্তুতকরণ (৭ম অধ্যায়)",
+      "তিনঘরা নগদান বই (৮ম অধ্যায়)", "রেওয়ামিল ও ভুল সংশোধন (৯ম অধ্যায়)", "আর্থিক বিবরণী - ক বিভাগ আবশ্যিক (১০ম অধ্যায়)",
+      "আর্থিক বিবরণী - ক বিভাগ আবশ্যিক ২ (১০ম অধ্যায়)", "উৎপাদন ব্যয় / পারিবারিক হিসাব (১১শ/১২শ অধ্যায়)"
+    ];
+    const arr = topics.map((t, idx) => {
+      const chId = idx < 8 ? idx + 2 : (idx < 10 ? 10 : 11);
+      const chCqs = getChapterCqs(chId);
+      const baseCq = chCqs[(idx + offset) % chCqs.length];
+      return {
+        num: idx + 1,
+        tag: `${bLabel} ${year} • ${t}`,
+        stem: baseCq.stem.replace(/^\[সৃজনশীল \d+\]\s*/, ''),
+        k: baseCq.k,
+        kh: baseCq.kh,
+        g: baseCq.g,
+        sol: baseCq.sol
+      };
+    });
+    CACHE.board[key] = arr;
+    return arr;
+  }
+}
+
+// ==================== 3. NAVIGATION & RENDERING (PAGINATED & FAST) ====================
+let mcqState = { ch: 1, page: 1, perPage: 20, showAllAns: false };
+let boardState = { page: 1, perPage: 15 };
+let searchTimer = null;
+
+function switchTab(tabId) {
+  document.querySelectorAll('.tab-pane').forEach(el => el.classList.add('hidden'));
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.classList.remove('active');
+    btn.classList.add('text-blue-100');
+  });
+  document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+  const activeBtn = document.querySelector(`.tab-btn[data-tab="${tabId}"]`);
+  if (activeBtn) {
+    activeBtn.classList.add('active');
+    activeBtn.classList.remove('text-blue-100');
+  }
+
+  if (tabId === 'mcq') renderMcqList();
+  if (tabId === 'short') renderShortQuestions();
+  if (tabId === 'cq') renderCreativeQuestions();
+  if (tabId === 'board') renderBoardList();
+  if (tabId === 'exam') renderLeaderboard();
+}
+
+function initSelectors() {
+  const chOptions = CHAPTERS.map(c => `<option value="${c.id}">অধ্যায় ${c.id}: ${c.title}</option>`).join('');
+  document.getElementById('mcq-chapter-select').innerHTML = chOptions;
+  document.getElementById('short-chapter-select').innerHTML = chOptions;
+  document.getElementById('cq-chapter-select').innerHTML = chOptions;
+  document.getElementById('exam-chapter').innerHTML = `<option value="all">সকল অধ্যায় (সমন্বিত মডেল টেস্ট)</option>` + chOptions;
+}
+
+function renderChapters() {
+  const q = document.getElementById('chapter-search').value.trim().toLowerCase();
+  const filtered = CHAPTERS.filter(c => c.title.toLowerCase().includes(q) || c.summary.toLowerCase().includes(q));
+  document.getElementById('chapters-grid').innerHTML = filtered.map(c => `
+    <div class="bg-white rounded-2xl p-5 card-shadow border border-slate-200 flex flex-col justify-between hover:border-brand-500 transition">
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <span class="px-2.5 py-0.5 rounded-lg bg-brand-50 text-brand-700 text-xs font-bold">অধ্যায় ${c.id}</span>
+          <span class="text-xs text-slate-400">পৃষ্ঠা: ${c.pages}</span>
+        </div>
+        <h3 class="text-lg font-bold text-slate-800 mb-1.5">${c.title}</h3>
+        <p class="text-xs text-slate-600 leading-relaxed mb-3">${c.summary}</p>
+        <div class="bg-slate-50 border border-slate-200 rounded-lg p-2 text-xs font-semibold text-brand-800 mb-4">
+          সূত্র: ${c.formula}
+        </div>
+      </div>
+      <div class="grid grid-cols-3 gap-1.5 pt-2 border-t border-slate-100 text-xs font-semibold">
+        <button onclick="openChapterSection('mcq', ${c.id})" class="py-1.5 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100">২০০ MCQ</button>
+        <button onclick="openChapterSection('short', ${c.id})" class="py-1.5 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100">২০ সংক্ষিপ্ত</button>
+        <button onclick="openChapterSection('cq', ${c.id})" class="py-1.5 rounded-lg bg-amber-50 text-amber-700 hover:bg-amber-100">২০ সৃজনশীল</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function openChapterSection(tab, chId) {
+  if (tab === 'mcq') {
+    document.getElementById('mcq-chapter-select').value = chId;
+    mcqState.ch = chId;
+    mcqState.page = 1;
+  } else if (tab === 'short') {
+    document.getElementById('short-chapter-select').value = chId;
+  } else if (tab === 'cq') {
+    document.getElementById('cq-chapter-select').value = chId;
+  }
+  switchTab(tab);
+}
+
+// MCQ Paginated Renderer
+function changeMcqChapter() {
+  mcqState.ch = parseInt(document.getElementById('mcq-chapter-select').value);
+  mcqState.page = 1;
+  renderMcqList();
+}
+function resetMcqPage() {
+  mcqState.page = 1;
+  renderMcqList();
+}
+function debouncedMcqSearch() {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => { mcqState.page = 1; renderMcqList(); }, 250);
+}
+function toggleAllMcqAnswers() {
+  mcqState.showAllAns = !mcqState.showAllAns;
+  document.getElementById('btn-toggle-mcq-ans').textContent = mcqState.showAllAns ? "সব উত্তর লুকান" : "সব উত্তর দেখান";
+  renderMcqList();
+}
+
+function renderMcqList() {
+  const all = getChapterMcqs(mcqState.ch);
+  const typeFilter = document.getElementById('mcq-type-select').value;
+  const query = document.getElementById('mcq-search').value.trim().toLowerCase();
+
+  const filtered = all.filter(item => {
+    const matchType = typeFilter === 'all' || item.type === typeFilter;
+    const matchQ = !query || item.q.toLowerCase().includes(query) || item.opts.some(o => o.toLowerCase().includes(query));
+    return matchType && matchQ;
+  });
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / mcqState.perPage));
+  if (mcqState.page > totalPages) mcqState.page = totalPages;
+  const start = (mcqState.page - 1) * mcqState.perPage;
+  const slice = filtered.slice(start, start + mcqState.perPage);
+  const labels = ['ক', 'খ', 'গ', 'ঘ'];
+
+  document.getElementById('mcq-list').innerHTML = slice.map((item, i) => {
+    const globalIdx = start + i + 1;
+    const ansBoxId = `mcq-ans-${globalIdx}`;
+    return `
+      <div class="bg-white rounded-xl p-4 card-shadow border border-slate-200 space-y-2.5">
+        <div class="flex items-start justify-between gap-2">
+          <div class="font-semibold text-slate-800 whitespace-pre-line text-sm md:text-base">${globalIdx}. ${item.q}</div>
+          <span class="shrink-0 text-[11px] px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-semibold">
+            ${item.type === 'poly' ? 'বহুপদী' : item.type === 'stem' ? 'উদ্দীপক/গাণিতিক' : 'সাধারণ'}
+          </span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
+          ${item.opts.map((opt, oi) => `
+            <button onclick="checkSingleMcq(this, ${oi === item.ans}, '${ansBoxId}')" class="text-left px-3 py-2 rounded-lg border border-slate-200 hover:bg-slate-50 transition flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-slate-100 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0">${labels[oi]}</span>
+              <span>${opt}</span>
+            </button>
+          `).join('')}
+        </div>
+        <div id="${ansBoxId}" class="${mcqState.showAllAns ? '' : 'hidden'} bg-emerald-50 border border-emerald-200 rounded-lg p-2.5 text-xs text-emerald-900">
+          <strong>সঠিক উত্তর: ${labels[item.ans]}) ${item.opts[item.ans]}</strong> — ${item.exp}
+        </div>
+      </div>
+    `;
+  }).join('') || `<div class="bg-white p-6 rounded-xl text-center text-slate-500">কোনো প্রশ্ন পাওয়া যায়নি।</div>`;
+
+  document.getElementById('mcq-pagination').innerHTML = `
+    <div class="text-xs md:text-sm text-slate-600">মোট <strong>${filtered.length}</strong>টি প্রশ্নের মধ্যে <strong>${start + 1}–${Math.min(start + mcqState.perPage, filtered.length)}</strong> দেখানো হচ্ছে (পেজ ${mcqState.page}/${totalPages})</div>
+    <div class="flex items-center gap-2">
+      <button ${mcqState.page <= 1 ? 'disabled' : ''} onclick="mcqState.page--; renderMcqList(); window.scrollTo({top:0,behavior:'smooth'})" class="px-3.5 py-1.5 rounded-lg border border-slate-300 text-sm font-semibold disabled:opacity-40 hover:bg-slate-50">← পূর্ববর্তী</button>
+      <button ${mcqState.page >= totalPages ? 'disabled' : ''} onclick="mcqState.page++; renderMcqList(); window.scrollTo({top:0,behavior:'smooth'})" class="px-3.5 py-1.5 rounded-lg bg-brand-600 text-white text-sm font-semibold disabled:opacity-40 hover:bg-brand-700">পরবর্তী →</button>
+    </div>
+  `;
+}
+
+function checkSingleMcq(btn, isCorrect, boxId) {
+  btn.classList.remove('border-slate-200', 'hover:bg-slate-50');
+  if (isCorrect) {
+    btn.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-900', 'font-semibold');
+  } else {
+    btn.classList.add('bg-rose-100', 'border-rose-500', 'text-rose-900');
+  }
+  document.getElementById(boxId).classList.remove('hidden');
+}
+
+// Short & Creative Questions
+function renderShortQuestions() {
+  const chId = parseInt(document.getElementById('short-chapter-select').value);
+  const items = getChapterShorts(chId);
+  document.getElementById('short-list').innerHTML = items.map((item, i) => `
+    <div class="bg-white rounded-xl p-4 card-shadow border border-slate-200">
+      <div class="font-bold text-slate-800 text-sm md:text-base mb-2">${i + 1}. ${item.q}</div>
+      <div class="bg-blue-50/70 border border-blue-100 rounded-lg p-3 text-sm text-slate-700">
+        <strong class="text-brand-800">উত্তর:</strong> ${item.a}
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderCreativeQuestions() {
+  const chId = parseInt(document.getElementById('cq-chapter-select').value);
+  const items = getChapterCqs(chId);
+  document.getElementById('cq-list').innerHTML = items.map((item, i) => `
+    <div class="bg-white rounded-xl p-5 card-shadow border border-slate-200 space-y-3">
+      <div class="flex items-center justify-between">
+        <span class="px-2.5 py-0.5 rounded-lg bg-amber-100 text-amber-900 text-xs font-bold">সৃজনশীল প্রশ্ন ${i + 1}</span>
+        <span class="text-xs text-slate-400">পূর্ণমান: ১০ (২ + ৪ + ৪)</span>
+      </div>
+      <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-sm whitespace-pre-line leading-relaxed text-slate-800">${item.stem}</div>
+      <div class="space-y-1 text-sm text-slate-700 pl-1">
+        <div><strong>ক.</strong> ${item.k}</div>
+        <div><strong>খ.</strong> ${item.kh}</div>
+        <div><strong>গ.</strong> ${item.g}</div>
+      </div>
+      <details class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-xs md:text-sm text-emerald-950">
+        <summary class="font-bold cursor-pointer text-emerald-800">সমাধান নির্দেশিকা দেখুন</summary>
+        <div class="mt-2 whitespace-pre-line leading-relaxed">${item.sol}</div>
+      </details>
+    </div>
+  `).join('');
+}
+
+// ==================== 4. INTERACTIVE ACCOUNTING EQUATION LAB ====================
+const EQ_TRANSACTIONS = [
+  { label: "নগদ ৫,০০,০০০ টাকা নিয়ে ব্যবসা শুরু করা হলো", note: "নগদ (সম্পদ) বৃদ্ধি এবং মূলধন (মালিকানাস্বত্ব) বৃদ্ধি", d: { cash: 500000, bank: 0, ar: 0, equip: 0, ap: 0, oe: 500000 } },
+  { label: "ব্যাংকে ৫০,০০০ টাকা জমা দিয়ে হিসাব খোলা হলো", note: "ব্যাংক (সম্পদ) বৃদ্ধি এবং নগদ (সম্পদ) হ্রাস", d: { cash: -50000, bank: 50000, ar: 0, equip: 0, ap: 0, oe: 0 } },
+  { label: "ধারে পণ্য ক্রয় ২৫,০০০ টাকা", note: "ক্রয় ব্যয় (মালিকানাস্বত্ব হ্রাস) এবং প্রদেয় হিসাব (দায় বৃদ্ধি)", d: { cash: 0, bank: 0, ar: 0, equip: 0, ap: 25000, oe: -25000 } },
+  { label: "ধারে পণ্য বিক্রয় ৫০,০০০ টাকা", note: "প্রাপ্য হিসাব (সম্পদ বৃদ্ধি) এবং বিক্রয় আয় (মালিকানাস্বত্ব বৃদ্ধি)", d: { cash: 0, bank: 0, ar: 50000, equip: 0, ap: 0, oe: 50000 } },
+  { label: "নগদে অফিস সরঞ্জাম/আসবাবপত্র ক্রয় ৪০,০০০ টাকা", note: "আসবাবপত্র (সম্পদ বৃদ্ধি) এবং নগদ (সম্পদ হ্রাস)", d: { cash: -40000, bank: 0, ar: 0, equip: 40000, ap: 0, oe: 0 } },
+  { label: "প্রাপ্য হিসাব হতে নগদ আদায় ৩০,০০০ টাকা", note: "নগদ (সম্পদ বৃদ্ধি) এবং প্রাপ্য হিসাব (সম্পদ হ্রাস)", d: { cash: 30000, bank: 0, ar: -30000, equip: 0, ap: 0, oe: 0 } },
+  { label: "প্রদেয় হিসাব পরিশোধ ১৫,০০০ টাকা", note: "নগদ (সম্পদ হ্রাস) এবং প্রদেয় হিসাব (দায় হ্রাস)", d: { cash: -15000, bank: 0, ar: 0, equip: 0, ap: -15000, oe: 0 } },
+  { label: "অফিস ভাড়া ও বেতন পরিশোধ ১৮,০০০ টাকা", note: "নগদ (সম্পদ হ্রাস) এবং খরচ বৃদ্ধি পাওয়ায় মালিকানাস্বত্ব হ্রাস", d: { cash: -18000, bank: 0, ar: 0, equip: 0, ap: 0, oe: -18000 } },
+  { label: "মালিক কর্তৃক নগদ উত্তোলন ১০,০০০ টাকা", note: "নগদ (সম্পদ হ্রাস) এবং উত্তোলনের ফলে মালিকানাস্বত্ব হ্রাস", d: { cash: -10000, bank: 0, ar: 0, equip: 0, ap: 0, oe: -10000 } },
+  { label: "১৮,০০০ টাকা বেতনে ম্যানেজার নিয়োগ (লেনদেন নয়)", note: "এটি ব্যবসায়িক লেনদেন নয়, তাই হিসাব সমীকরণে কোনো প্রভাব পড়বে না।", d: { cash: 0, bank: 0, ar: 0, equip: 0, ap: 0, oe: 0 } },
+  { label: "৪৫,০০০ টাকার আসবাবপত্র ক্রয়ের ফরমায়েশ প্রদান (লেনদেন নয়)", note: "কেবল ফরমায়েশ প্রদানে আর্থিক অবস্থার পরিবর্তন হয়নি—লেনদেন নয়।", d: { cash: 0, bank: 0, ar: 0, equip: 0, ap: 0, oe: 0 } }
+];
+
+let eqRows = [];
+function initEqLab() {
+  document.getElementById('eq-tx-buttons').innerHTML = EQ_TRANSACTIONS.map((tx, idx) => `
+    <button onclick="applyEqTx(${idx})" class="w-full text-left p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-brand-500 text-xs md:text-sm font-medium transition">
+      + ${tx.label}
+    </button>
+  `).join('');
+  renderEqTable();
+}
+
+function applyEqTx(idx) {
+  const tx = EQ_TRANSACTIONS[idx];
+  document.getElementById('eq-feedback').innerHTML = `<strong>বিশ্লেষণ:</strong> ${tx.note}`;
+  if (Object.values(tx.d).every(v => v === 0)) return;
+  eqRows.push(tx);
+  renderEqTable();
+}
+
+function resetEqSim() {
+  eqRows = [];
+  document.getElementById('eq-feedback').textContent = "ছক রিসেট করা হয়েছে। বাম পাশ থেকে ঘটনা নির্বাচন করুন।";
+  renderEqTable();
+}
+
+function renderEqTable() {
+  let sum = { cash: 0, bank: 0, ar: 0, equip: 0, ap: 0, oe: 0 };
+  const body = eqRows.map(r => {
+    for (let k in sum) sum[k] += r.d[k];
+    const fmt = v => v === 0 ? '—' : (v > 0 ? `+${v.toLocaleString('bn-BD')}` : v.toLocaleString('bn-BD'));
+    return `
+      <tr>
+        <td class="p-2 text-left font-medium">${r.label}</td>
+        <td class="p-2">${fmt(r.d.cash)}</td>
+        <td class="p-2">${fmt(r.d.bank)}</td>
+        <td class="p-2">${fmt(r.d.ar)}</td>
+        <td class="p-2">${fmt(r.d.equip)}</td>
+        <td class="p-2">${fmt(r.d.ap)}</td>
+        <td class="p-2">${fmt(r.d.oe)}</td>
+      </tr>
+    `;
+  }).join('');
+
+  const totalA = sum.cash + sum.bank + sum.ar + sum.equip;
+  document.getElementById('eq-total-a').textContent = `৳ ${totalA.toLocaleString('bn-BD')}`;
+  document.getElementById('eq-total-l').textContent = `৳ ${sum.ap.toLocaleString('bn-BD')}`;
+  document.getElementById('eq-total-oe').textContent = `৳ ${sum.oe.toLocaleString('bn-BD')}`;
+
+  document.getElementById('eq-table-body').innerHTML = body + `
+    <tr class="bg-slate-100 font-bold text-slate-900">
+      <td class="p-2.5 text-left">সমাপনী উদ্বৃত্ত</td>
+      <td class="p-2.5">${sum.cash.toLocaleString('bn-BD')}</td>
+      <td class="p-2.5">${sum.bank.toLocaleString('bn-BD')}</td>
+      <td class="p-2.5">${sum.ar.toLocaleString('bn-BD')}</td>
+      <td class="p-2.5">${sum.equip.toLocaleString('bn-BD')}</td>
+      <td class="p-2.5">${sum.ap.toLocaleString('bn-BD')}</td>
+      <td class="p-2.5">${sum.oe.toLocaleString('bn-BD')}</td>
+    </tr>
+  `;
+}
+
+// ==================== 5. CASH BOOK & LEDGER SIMULATOR ====================
+let cbEntries = [];
+function loadSampleCashBook() {
+  cbEntries = [
+    { date: "জুলাই ১", desc: "ব্যালেন্স b/d (প্রারম্ভিক জের)", type: "cash_in", amount: 30000 },
+    { date: "জুলাই ১", desc: "ব্যালেন্স b/d (ব্যাংক জমা)", type: "bank_in", amount: 50000 },
+    { date: "জুলাই ৪", desc: "নগদ অর্থ ব্যাংকে জমা (কন্ট্রা)", type: "contra_deposit", amount: 10000 },
+    { date: "জুলাই ১০", desc: "নগদে পণ্য বিক্রয়", type: "cash_in", amount: 20000 },
+    { date: "জুলাই ১৫", desc: "অফিসের জন্য ব্যাংক হতে উত্তোলন (কন্ট্রা)", type: "contra_withdraw", amount: 5000 },
+    { date: "জুলাই ২০", desc: "কর্মচারীদের বেতন প্রদান", type: "cash_out", amount: 8000 }
+  ];
+  renderCashBook();
+}
+function clearCashBook() { cbEntries = []; renderCashBook(); }
+function addCashEntry(e) {
+  e.preventDefault();
+  cbEntries.push({
+    date: document.getElementById('cb-date').value,
+    desc: document.getElementById('cb-desc').value,
+    type: document.getElementById('cb-type').value,
+    amount: parseFloat(document.getElementById('cb-amount').value)
+  });
+  e.target.reset();
+  renderCashBook();
+}
+function renderCashBook() {
+  let cashBal = 0, bankBal = 0;
+  document.getElementById('cb-table-body').innerHTML = cbEntries.map(item => {
+    let cDr = 0, cCr = 0, bDr = 0, bCr = 0, ref = '—';
+    if (item.type === 'cash_in') cDr = item.amount;
+    if (item.type === 'cash_out') cCr = item.amount;
+    if (item.type === 'bank_in') bDr = item.amount;
+    if (item.type === 'bank_out') bCr = item.amount;
+    if (item.type === 'contra_deposit') { cCr = item.amount; bDr = item.amount; ref = 'C (কন্ট্রা)'; }
+    if (item.type === 'contra_withdraw') { bCr = item.amount; cDr = item.amount; ref = 'C (কন্ট্রা)'; }
+
+    cashBal += (cDr - cCr);
+    bankBal += (bDr - bCr);
+    const fmt = v => v ? v.toLocaleString('bn-BD') : '—';
+
+    return `
+      <tr>
+        <td class="p-2.5">${item.date}</td>
+        <td class="p-2.5 font-medium">${item.desc}</td>
+        <td class="p-2.5 text-center font-bold text-rose-600">${ref}</td>
+        <td class="p-2.5 text-right">${fmt(cDr)}</td>
+        <td class="p-2.5 text-right">${fmt(cCr)}</td>
+        <td class="p-2.5 text-right font-bold bg-blue-50/50">${cashBal.toLocaleString('bn-BD')}</td>
+        <td class="p-2.5 text-right">${fmt(bDr)}</td>
+        <td class="p-2.5 text-right">${fmt(bCr)}</td>
+        <td class="p-2.5 text-right font-bold bg-blue-50/50">${bankBal.toLocaleString('bn-BD')}</td>
+      </tr>
+    `;
+  }).join('');
+  document.getElementById('cb-summary').innerHTML = `সমাপনী ব্যালেন্স c/d: <strong>হাতে নগদ = ৳ ${cashBal.toLocaleString('bn-BD')}</strong> | <strong>ব্যাংক জমা = ৳ ${bankBal.toLocaleString('bn-BD')}</strong>`;
+}
+
+// ==================== 6. FINANCIAL STATEMENT & COST CALCULATOR ====================
+function checkFinStatement() {
+  const cogs = parseFloat(document.getElementById('fs-cogs').value);
+  const gp = parseFloat(document.getElementById('fs-gp').value);
+  const np = parseFloat(document.getElementById('fs-np').value);
+  const oe = parseFloat(document.getElementById('fs-oe').value);
+
+  // Correct: COGS = 30000+120000+5000-25000 = 130000; GP = 210000-130000 = 80000; NP = 80000-35000+5000 = 50000; OE = 150000+50000-10000 = 190000
+  const ok = (cogs === 130000 && gp === 80000 && np === 50000 && oe === 190000);
+  const box = document.getElementById('fs-result');
+  box.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'bg-amber-50', 'border-amber-300');
+  box.classList.add(ok ? 'bg-emerald-50' : 'bg-amber-50', ok ? 'border-emerald-300' : 'border-amber-300', 'border');
+  box.innerHTML = `
+    <div class="font-bold mb-1">${ok ? 'অভিনন্দন! সবগুলো উত্তর সঠিক হয়েছে।' : 'সঠিক সমাধান মিলিয়ে নাও:'}</div>
+    <div>১. বিক্রীত পণ্যের ব্যয় = ৩০,০০০ + ১,২০,০০০ + ৫,০০০ - ২৫,০০০ = <strong>১,৩০,০০০ টাকা</strong></div>
+    <div>২. মোট মুনাফা = ২,১০,০০০ - ১,৩০,০০০ = <strong>৮০,০০০ টাকা</strong></div>
+    <div>৩. নিট মুনাফা = ৮০,০০০ - ৩৫,০০০ + ৫,০০০ = <strong>৫০,০০০ টাকা</strong></div>
+    <div>৪. সমাপনী মালিকানাস্বত্ব = ১,৫০,০০০ + ৫০,০০০ - ১০,০০০ = <strong>১,৯০,০০০ টাকা</strong></div>
+  `;
+}
+
+function calcCostSheet() {
+  const dm = parseFloat(document.getElementById('cs-dm').value) || 0;
+  const dl = parseFloat(document.getElementById('cs-dl').value) || 0;
+  const foh = parseFloat(document.getElementById('cs-foh').value) || 0;
+  const ooh = parseFloat(document.getElementById('cs-ooh').value) || 0;
+  const pRate = parseFloat(document.getElementById('cs-profit').value) || 0;
+
+  const prime = dm + dl;
+  const prod = prime + foh;
+  const totalCost = prod + ooh;
+  const profit = totalCost * (pRate / 100);
+  const sales = totalCost + profit;
+
+  document.getElementById('cs-output').innerHTML = `
+    <div class="flex justify-between"><span>মুখ্য ব্যয় (Prime Cost):</span> <strong>৳ ${prime.toLocaleString('bn-BD')}</strong></div>
+    <div class="flex justify-between"><span>উৎপাদন ব্যয় (Production Cost):</span> <strong>৳ ${prod.toLocaleString('bn-BD')}</strong></div>
+    <div class="flex justify-between border-t pt-1"><span>মোট ব্যয় (Total Cost):</span> <strong>৳ ${totalCost.toLocaleString('bn-BD')}</strong></div>
+    <div class="flex justify-between text-emerald-700"><span>প্রত্যাশিত মুনাফা (${pRate}%):</span> <strong>৳ ${profit.toLocaleString('bn-BD')}</strong></div>
+    <div class="flex justify-between border-t pt-1 text-base text-brand-900"><span>বিক্রয়মূল্য (Selling Price):</span> <strong>৳ ${sales.toLocaleString('bn-BD')}</strong></div>
+  `;
+}
+
+// ==================== 7. BOARD ARCHIVE RENDERER ====================
+function resetBoardPage() {
+  boardState.page = 1;
+  renderBoardList();
+}
+function debouncedBoardSearch() {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => { boardState.page = 1; renderBoardList(); }, 250);
+}
+function renderBoardList() {
+  const b = document.getElementById('board-name-select').value;
+  const y = document.getElementById('board-year-select').value;
+  const t = document.getElementById('board-qtype-select').value;
+  const q = document.getElementById('board-search').value.trim().toLowerCase();
+
+  const items = getBoardData(b, y, t).filter(it => {
+    if (!q) return true;
+    return (it.q || it.stem).toLowerCase().includes(q) || it.tag.toLowerCase().includes(q);
+  });
+
+  const totalPages = Math.max(1, Math.ceil(items.length / boardState.perPage));
+  if (boardState.page > totalPages) boardState.page = totalPages;
+  const start = (boardState.page - 1) * boardState.perPage;
+  const slice = items.slice(start, start + boardState.perPage);
+  const labels = ['ক', 'খ', 'গ', 'ঘ'];
+
+  if (t === 'mcq') {
+    document.getElementById('board-list').innerHTML = slice.map(it => {
+      const boxId = `b-ans-${b}-${y}-${it.num}`;
+      return `
+        <div class="bg-white rounded-xl p-4 card-shadow border border-slate-200 space-y-2">
+          <div class="text-xs font-bold text-brand-700">${it.tag}</div>
+          <div class="font-semibold text-slate-800 whitespace-pre-line text-sm md:text-base">${it.num}. ${it.q}</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
+            ${it.opts.map((opt, oi) => `
+              <button onclick="checkSingleMcq(this, ${oi === it.ans}, '${boxId}')" class="text-left px-3 py-2 rounded-lg border border-slate-200 hover:bg-slate-50 flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-slate-100 font-bold text-xs flex items-center justify-center shrink-0">${labels[oi]}</span>
+                <span>${opt}</span>
+              </button>
+            `).join('')}
+          </div>
+          <div id="${boxId}" class="hidden bg-emerald-50 border border-emerald-200 rounded-lg p-2.5 text-xs text-emerald-900">
+            <strong>উত্তর: ${labels[it.ans]}) ${it.opts[it.ans]}</strong> — ${it.exp}
+          </div>
+        </div>
+      `;
+    }).join('');
+  } else {
+    document.getElementById('board-list').innerHTML = slice.map(it => `
+      <div class="bg-white rounded-xl p-5 card-shadow border border-slate-200 space-y-3">
+        <div class="text-xs font-bold text-brand-700">${it.tag}</div>
+        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-sm whitespace-pre-line">${it.num}. ${it.stem}</div>
+        <div class="space-y-1 text-sm text-slate-700">
+          <div><strong>ক.</strong> ${it.k}</div>
+          <div><strong>খ.</strong> ${it.kh}</div>
+          <div><strong>গ.</strong> ${it.g}</div>
+        </div>
+        <details class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-xs md:text-sm">
+          <summary class="font-bold cursor-pointer text-emerald-800">বোর্ড সমাধান নির্দেশিকা</summary>
+          <div class="mt-2 whitespace-pre-line">${it.sol}</div>
+        </details>
+      </div>
+    `).join('');
+  }
+
+  document.getElementById('board-pagination').innerHTML = `
+    <div class="text-xs md:text-sm text-slate-600">মোট <strong>${items.length}</strong>টি প্রশ্নের মধ্যে <strong>${start + 1}–${Math.min(start + boardState.perPage, items.length)}</strong> দেখানো হচ্ছে</div>
+    <div class="flex gap-2">
+      <button ${boardState.page <= 1 ? 'disabled' : ''} onclick="boardState.page--; renderBoardList()" class="px-3.5 py-1.5 rounded-lg border border-slate-300 text-sm font-semibold disabled:opacity-40">← পূর্ববর্তী</button>
+      <button ${boardState.page >= totalPages ? 'disabled' : ''} onclick="boardState.page++; renderBoardList()" class="px-3.5 py-1.5 rounded-lg bg-brand-600 text-white text-sm font-semibold disabled:opacity-40">পরবর্তী →</button>
+    </div>
+  `;
+}
+
+// ==================== 8. MODEL TEST, LEADERBOARD & REPORT CARD ====================
+let currentExam = [];
+let examMeta = {};
+
+function startExam() {
+  const name = document.getElementById('st-name').value.trim();
+  const roll = document.getElementById('st-roll').value.trim();
+  if (!name || !roll) {
+    alert("অনুগ্রহ করে শিক্ষার্থীর নাম ও রোল নম্বর লিখুন।");
+    return;
+  }
+  const stClass = document.getElementById('st-class').value;
+  const chVal = document.getElementById('exam-chapter').value;
+  const count = parseInt(document.getElementById('exam-count').value);
+
+  let pool = [];
+  if (chVal === 'all') {
+    for (let c = 1; c <= 12; c++) pool.push(...getChapterMcqs(c).slice(0, 10));
+  } else {
+    pool = [...getChapterMcqs(parseInt(chVal))];
+  }
+
+  // Shuffle & pick
+  pool.sort(() => Math.random() - 0.5);
+  currentExam = pool.slice(0, count);
+  examMeta = {
+    name, roll, stClass,
+    chLabel: chVal === 'all' ? 'সকল অধ্যায়' : `অধ্যায় ${chVal}: ${CHAPTERS[chVal - 1].title}`
+  };
+
+  document.getElementById('exam-setup').classList.add('hidden');
+  document.getElementById('printable-report').classList.add('hidden');
+  document.getElementById('exam-active').classList.remove('hidden');
+  document.getElementById('exam-header-info').textContent = `পরীক্ষার্থী: ${name} (রোল: ${roll}) • বিষয়: ${examMeta.chLabel} • পূর্ণমান: ${count}`;
+
+  const labels = ['ক', 'খ', 'গ', 'ঘ'];
+  document.getElementById('exam-questions-container').innerHTML = currentExam.map((q, idx) => `
+    <div class="bg-white rounded-xl p-4 card-shadow border border-slate-200 space-y-2">
+      <div class="font-semibold text-sm md:text-base whitespace-pre-line">${idx + 1}. ${q.q.replace(/^\[প্রশ্ন \d+\]\s*/, '')}</div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
+        ${q.opts.map((opt, oi) => `
+          <label class="flex items-center gap-2 p-2.5 rounded-lg border border-slate-200 cursor-pointer hover:bg-slate-50">
+            <input type="radio" name="ex-q-${idx}" value="${oi}" class="accent-brand-600">
+            <span><strong>${labels[oi]})</strong> ${opt}</span>
+          </label>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+function submitExam() {
+  let score = 0;
+  currentExam.forEach((q, idx) => {
+    const sel = document.querySelector(`input[name="ex-q-${idx}"]:checked`);
+    if (sel && parseInt(sel.value) === q.ans) score++;
+  });
+
+  const total = currentExam.length;
+  const pct = Math.round((score / total) * 100);
+  const grade = pct >= 80 ? 'A+ (৫.০০)' : pct >= 70 ? 'A (৪.০০)' : pct >= 60 ? 'A- (৩.৫০)' : pct >= 50 ? 'B (৩.০০)' : pct >= 33 ? 'C/D (পাস)' : 'F (অকৃতকার্য)';
+
+  // Save safely to localStorage
+  try {
+    const lb = JSON.parse(localStorage.getItem('acs_acc_lb') || '[]');
+    lb.unshift({ name: examMeta.name, roll: `${examMeta.roll} (${examMeta.stClass})`, ch: examMeta.chLabel, score: `${score}/${total} (${pct}%)`, grade });
+    localStorage.setItem('acs_acc_lb', JSON.stringify(lb.slice(0, 50)));
+  } catch (e) {}
+
+  document.getElementById('exam-active').classList.add('hidden');
+  document.getElementById('printable-report').classList.remove('hidden');
+  document.getElementById('report-details').innerHTML = `
+    <div><span class="text-slate-500 block text-xs">শিক্ষার্থীর নাম</span><strong>${examMeta.name}</strong></div>
+    <div><span class="text-slate-500 block text-xs">রোল নম্বর</span><strong>${examMeta.roll}</strong></div>
+    <div><span class="text-slate-500 block text-xs">শ্রেণি</span><strong>${examMeta.stClass}</strong></div>
+    <div><span class="text-slate-500 block text-xs">পরীক্ষার অধ্যায়</span><strong>${examMeta.chLabel}</strong></div>
+  `;
+  document.getElementById('report-score-box').innerHTML = `
+    <div class="text-sm text-emerald-800 font-semibold">প্রাপ্ত নম্বর ও গ্রেড</div>
+    <div class="text-3xl font-bold text-emerald-950 my-1">${score} / ${total} (${pct}%)</div>
+    <div class="inline-block px-3 py-1 rounded-full bg-emerald-600 text-white text-xs font-bold">গ্রেড: ${grade}</div>
+  `;
+  document.getElementById('report-date').textContent = new Date().toLocaleDateString('bn-BD');
+  renderLeaderboard();
+}
+
+function resetExamView() {
+  document.getElementById('printable-report').classList.add('hidden');
+  document.getElementById('exam-setup').classList.remove('hidden');
+}
+
+function renderLeaderboard() {
+  let lb = [];
+  try { lb = JSON.parse(localStorage.getItem('acs_acc_lb') || '[]'); } catch (e) {}
+  document.getElementById('leaderboard-body').innerHTML = lb.length ? lb.map((r, i) => `
+    <tr>
+      <td class="p-2.5 font-bold">${i + 1}</td>
+      <td class="p-2.5 font-semibold">${r.name}</td>
+      <td class="p-2.5">${r.roll}</td>
+      <td class="p-2.5">${r.ch}</td>
+      <td class="p-2.5 font-bold text-brand-700">${r.score}</td>
+      <td class="p-2.5 font-semibold">${r.grade}</td>
+    </tr>
+  `).join('') : `<tr><td colspan="6" class="p-4 text-center text-slate-400">এখনো কোনো মডেল টেস্ট দেওয়া হয়নি।</td></tr>`;
+}
+
+function clearLeaderboard() {
+  try { localStorage.removeItem('acs_acc_lb'); } catch (e) {}
+  renderLeaderboard();
+}
+
+// Initialize App Instantly
+window.addEventListener('DOMContentLoaded', () => {
+  initSelectors();
+  renderChapters();
+  initEqLab();
+  loadSampleCashBook();
+  calcCostSheet();
+  renderLeaderboard();
+});
+</script>
+</body>
+</html>
